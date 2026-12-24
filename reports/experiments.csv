@@ -25,3 +25,6 @@ shots_window,5,0.95802,-0.00442,7,0.5586,False,"{'k': 15, 'home_advantage': 20, 
 shots_window,10,0.9579,-0.00455,8,0.5562,True,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
 shots_window,20,0.95842,-0.00403,7,0.552,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 20, 'rest': False}"
 rest,True,0.95809,0.0002,2,0.5576,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': True}"
+xgboost,depth 1,0.96423,0.00633,1,0.5582,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
+xgboost,depth 2,0.96279,0.00489,2,0.5576,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
+xgboost,depth 3,0.96382,0.00592,2,0.5579,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"

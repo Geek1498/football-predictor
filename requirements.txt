@@ -4,3 +4,4 @@ requests>=2.31
 matplotlib>=3.8
 ipykernel>=6.29
 pytest>=8.0
+xgboost-cpu>=3.0

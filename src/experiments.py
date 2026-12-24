@@ -12,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from baseline import TRAIN_UNTIL
+from boosting import predict_xgboost
 from config import START_CONFIG
 from features import add_features, feature_names
 from train import load_matches
@@ -71,8 +72,22 @@ def search(matches: pd.DataFrame) -> tuple[dict, pd.DataFrame, list]:
     return config, best, log
 
 
+def try_xgboost(matches: pd.DataFrame, config: dict, best: pd.DataFrame) -> list:
+    """Same features and folds as the best logistic model."""
+    df, names = add_features(matches, config), feature_names(config)
+    log = []
+    for depth in (1, 2, 3):
+        scores, _ = rolling(df, lambda train, rows: predict_xgboost(train, rows, names, depth))
+        log.append(log_row("xgboost", f"depth {depth}", scores, best, config))
+    winner = min(log, key=lambda row: row["log_loss"])
+    winner["kept"] = winner["change"] < 0
+    return log
+
+
 def main() -> None:
-    config, _, log = search(load_matches(TRAIN_UNTIL))
+    matches = load_matches(TRAIN_UNTIL)
+    config, best, log = search(matches)
+    log += try_xgboost(matches, config, best)
     report = pd.DataFrame(log)
     REPORT.parent.mkdir(exist_ok=True)
     report.to_csv(REPORT, index=False)
