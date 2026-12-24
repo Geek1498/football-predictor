@@ -7,6 +7,7 @@ import pandas as pd
 START = 1500  # every team's first rating
 K = 20  # how far one result moves a rating
 HOME_ADVANTAGE = 60  # rating points added to the home team
+ACTUAL = {"H": 1, "D": 0.5, "A": 0}  # result from the home team's side
 
 
 def add_elo(df: pd.DataFrame) -> pd.DataFrame:
@@ -37,9 +38,15 @@ def add_elo(df: pd.DataFrame) -> pd.DataFrame:
         home_elos.append(home_elo)
         away_elos.append(away_elo)
 
-        # TODO (Simba): steps 3 and 4 from the docstring go here.
-        # Use match.result to work out the change, then store both teams'
-        # new ratings in the ratings dict.
+        # How likely was the home team to win? (a draw counts as half a win)
+        gap = home_elo + HOME_ADVANTAGE - away_elo
+        expected = 1 / (1 + 10 ** (-gap / 400))
+
+        # Move both ratings by the size of the surprise. Whatever one team
+        # gains the other loses, so the average rating stays the same.
+        change = K * (ACTUAL[match.result] - expected)
+        ratings[match.home] = home_elo + change
+        ratings[match.away] = away_elo - change
 
     out = df.copy()
     out["home_elo"] = home_elos
