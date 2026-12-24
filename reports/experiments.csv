@@ -28,3 +28,4 @@ rest,True,0.95809,0.0002,2,0.5576,False,"{'k': 15, 'home_advantage': 20, 'summer
 xgboost,depth 1,0.96423,0.00633,1,0.5582,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
 xgboost,depth 2,0.96279,0.00489,2,0.5576,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
 xgboost,depth 3,0.96382,0.00592,2,0.5579,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
+recalibration,temperature,0.95957,0.00168,2,0.5562,False,"{'k': 15, 'home_advantage': 20, 'summer_reset': 0.1, 'form_window': 10, 'shots_window': 10, 'rest': False}"
