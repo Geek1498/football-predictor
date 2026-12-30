@@ -64,13 +64,29 @@ def read_fixtures(path: Path, clubs: set) -> pd.DataFrame:
     return raw.drop(columns="time").sort_values(["kickoff", "home"]).reset_index(drop=True)
 
 
+def awaiting_result(saved: pd.DataFrame, matches: pd.DataFrame, now: pd.Timestamp) -> set:
+    """Clubs with a predicted match that has kicked off but has no result yet.
+
+    Their Elo and form are out of date until it arrives. The fixture list can't
+    tell us: it drops old matches. After 4 days we assume the match was postponed,
+    so it stops holding the clubs up."""
+    if saved.empty:
+        return set()
+    played = set(matches.loc[matches["season"] == CURRENT_SEASON, ["home", "away"]]
+                 .itertuples(index=False, name=None))
+    kickoff = pd.to_datetime(saved["kickoff_uk"], utc=True)
+    recent = saved[(kickoff <= now) & (kickoff > now - pd.Timedelta(days=4))]
+    return {club for pair in zip(recent["home"], recent["away"]) if pair not in played for club in pair}
+
+
 def choose(fixtures: pd.DataFrame, matches: pd.DataFrame, saved: pd.DataFrame,
            now: pd.Timestamp) -> tuple[pd.DataFrame, list]:
     """Split fixtures into those we may predict now and those we skip, with reasons."""
     played = set(matches.loc[matches["season"] == CURRENT_SEASON, ["home", "away"]]
                  .itertuples(index=False, name=None))
     done = {(s, str(d)[:10], h, a) for s, d, h, a in saved[KEY].itertuples(index=False, name=None)}
-    waiting = set()  # clubs with an earlier match whose result we don't have
+    # Clubs with an earlier match whose result we don't have. More are added below.
+    waiting = awaiting_result(saved, matches, now)
     keep, skipped = [], []
     for i, f in fixtures.iterrows():
         clubs = {f["home"], f["away"]}
@@ -82,7 +98,7 @@ def choose(fixtures: pd.DataFrame, matches: pd.DataFrame, saved: pd.DataFrame,
         elif f["kickoff"] <= now:
             reason = "already kicked off, and its result is not in the data yet"
         elif clubs & waiting:
-            reason = f"{' and '.join(sorted(clubs & waiting))} must play an earlier match first"
+            reason = f"{' and '.join(sorted(clubs & waiting))} still waiting on an earlier result"
         elif (f["season"], str(f["date"])[:10], f["home"], f["away"]) in done:
             reason = "already predicted"
         else:

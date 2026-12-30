@@ -1,0 +1,8 @@
+{
+  // Cloudflare: serve the docs folder as a website. There is no "main" script,
+  // so nothing runs on Cloudflare and page views are free.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "football-predictor", // must match the Worker's name in the dashboard
+  "compatibility_date": "2026-12-30",
+  "assets": { "directory": "./docs" }
+}
