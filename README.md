@@ -28,7 +28,9 @@ Before the first kickoff, from the project folder:
 .\.venv\Scripts\python src\load.py                # latest results
 .\.venv\Scripts\python src\score_predictions.py   # how earlier predictions did
 .\.venv\Scripts\python src\predict.py             # predict and save the next matches
-git add predictions
+.\.venv\Scripts\python src\simulate.py            # season outlook: title, top four, relegation
+.\.venv\Scripts\python src\build_page.py          # rebuild docs/index.html, then open it to check
+git add predictions docs
 git commit -m "Predictions for the next round"
 ```
 
@@ -55,7 +57,12 @@ The model stays frozen all season. Don't tune it on these scores.
 - `src/final_test.py`: the one-time 2025/26 score
 - `src/predict.py`: predicts upcoming matches with the frozen model, before kickoff
 - `src/score_predictions.py`: scores those saved predictions once results are in
-- `predictions/`: every saved prediction, only ever added to
+- `src/simulate.py`: plays out the rest of the season 10,000 times
+- `src/backtest_simulator.py`: checks the simulator on eight past seasons
+- `src/build_page.py`: puts the saved numbers, and why the model leans each way, into `src/page_template.html`
+- `docs/index.html`: the page, with This round, Track record and Season outlook views
+- `docs/page-process.bpmn`: how the page is updated and read (open it at demo.bpmn.io)
+- `predictions/`: every saved prediction and season outlook, only ever added to
 - `reports/`: experiment log, calibration chart and final scores
 - `tests/`: run with `.\.venv\Scripts\python -m pytest`
 
@@ -102,3 +109,25 @@ How to read this:
 - The model never makes a draw its top pick: draws almost never get above 30%.
 
 ![Calibration](reports/calibration.png)
+
+## Season outlook
+
+`simulate.py` takes today's table, asks the frozen model about every match left, and plays
+out the season 10,000 times. It keeps one line per club and throws the runs away.
+
+I checked it by going back to about 170 matches into each season from 2016/17 to 2023/24
+(`reports/simulator_backtest.csv`). "Coin-flip" gives every match the average chances.
+
+| | Simulator | Coin-flip |
+|---|---|---|
+| Title, average squared miss | **0.014** | 0.027 |
+| Top four | **0.043** | 0.057 |
+| Relegation | **0.060** | 0.070 |
+| Final points, average miss | **5.0** | 8.6 |
+| Final points inside the 80% range | **72%** | 54% |
+
+- The points ranges are a bit too narrow: they should hold 80% of clubs and held 72%.
+  One likely reason is that every club keeps today's strength until May.
+- Clubs level on points are split by goal difference, then goals. The model has no scores,
+  so each run borrows the score of a random past match that ended the same way.
+- Points deductions are not in the data.
