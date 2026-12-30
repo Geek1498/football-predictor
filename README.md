@@ -22,21 +22,23 @@ Then, in this order:
 
 ## Each round
 
-Before the first kickoff, from the project folder:
+GitHub Actions does this by itself at 06:17 and 16:17 UK time (`.github/workflows/update.yml`):
+it runs `src/update.py`, commits any new predictions and page, and Cloudflare publishes the
+page. GitHub emails you if a run fails. Run `git pull` before working on the PC, because
+the newest predictions are made on GitHub.
 
-```powershell
-.\.venv\Scripts\python src\load.py                # latest results
-.\.venv\Scripts\python src\score_predictions.py   # how earlier predictions did
-.\.venv\Scripts\python src\predict.py             # predict and save the next matches
-.\.venv\Scripts\python src\simulate.py            # season outlook: title, top four, relegation
-.\.venv\Scripts\python src\build_page.py          # rebuild docs/index.html, then open it to check
-git add predictions docs
-git commit -m "Predictions for the next round"
-```
+- **Run it now:** Actions tab, Update predictions, Run workflow.
+- **Try it on the PC:** `.\.venv\Scripts\python src\update.py`, or one script at a time in
+  the order listed there. Don't commit the result: let the workflow be the only one that
+  writes predictions, so the two can't clash.
+- **Undo a bad page:** in Cloudflare, open the Worker's Deployments and roll back. Then
+  revert the commit on GitHub, or the next update publishes it again.
+- **Each August:** set `CURRENT_SEASON` in `src/load.py`, then check the workflow is still
+  enabled. GitHub switches schedules off after 60 days without activity in the repo.
 
 Fixtures and Bet365 odds come from football-data.co.uk. The odds are only there to
 compare with. `predict.py` skips matches that have kicked off, and any club still
-waiting on an earlier result. It never changes a saved line, so running it twice is safe.
+waiting on an earlier result (for up to 4 days, after which it counts as postponed). It never changes a saved line, so running it twice is safe.
 Add `--dry-run` to look without saving. If the fixture list is ever missing, fill in a
 CSV with `Div,Date,Time,HomeTeam,AwayTeam` (Div is `E0`, dates are `dd/mm/yyyy`, times are
 UK time) and pass it with `--fixtures`.
@@ -60,6 +62,10 @@ The model stays frozen all season. Don't tune it on these scores.
 - `src/simulate.py`: plays out the rest of the season 10,000 times
 - `src/backtest_simulator.py`: checks the simulator on eight past seasons
 - `src/build_page.py`: puts the saved numbers, and why the model leans each way, into `src/page_template.html`
+- `src/update.py`: runs a whole round's update, in order
+- `.github/workflows/update.yml`: the schedule that runs it on GitHub
+- `requirements-update.txt`: the exact versions the schedule uses
+- `wrangler.jsonc`: tells Cloudflare to serve the `docs` folder
 - `docs/index.html`: the page, with This round, Track record and Season outlook views
 - `docs/page-process.bpmn`: how the page is updated and read (open it at demo.bpmn.io)
 - `predictions/`: every saved prediction and season outlook, only ever added to

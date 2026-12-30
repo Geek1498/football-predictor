@@ -78,6 +78,16 @@ def test_a_missing_result_blocks_that_clubs_next_match(tmp_path):
     assert choose(f, MATCHES, NONE_SAVED, utc("2026-12-30 10:00"))[0].empty
 
 
+@pytest.mark.parametrize("now, expected", [
+    ("2026-12-31 09:00", []),           # the 30 December result is not in yet
+    ("2027-01-04 09:00", ["Fulham"]),   # still nothing after 4 days: postponed
+])
+def test_a_missing_result_blocks_even_when_the_fixture_list_forgot_the_match(tmp_path, now, expected):
+    f = fixtures(tmp_path, "E0,05/01/2027,19:30,Fulham,Chelsea,2,3,4")
+    saved = pd.DataFrame([line("Arsenal", "Fulham")])
+    assert choose(f, MATCHES, saved, utc(now))[0]["home"].tolist() == expected
+
+
 # --- Features ---
 
 def test_features_ignore_the_future_and_match_training(tmp_path):
