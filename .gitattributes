@@ -1,0 +1,2 @@
+# Saved predictions are only ever added to, so keep their bytes the same everywhere
+predictions/*.csv text eol=lf

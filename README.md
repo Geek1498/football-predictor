@@ -20,6 +20,27 @@ Then, in this order:
 .\.venv\Scripts\python src\final_test.py    # 2025/26: already scored, so it refuses to rerun
 ```
 
+## Each round
+
+Before the first kickoff, from the project folder:
+
+```powershell
+.\.venv\Scripts\python src\load.py                # latest results
+.\.venv\Scripts\python src\score_predictions.py   # how earlier predictions did
+.\.venv\Scripts\python src\predict.py             # predict and save the next matches
+git add predictions
+git commit -m "Predictions for the next round"
+```
+
+Fixtures and Bet365 odds come from football-data.co.uk. The odds are only there to
+compare with. `predict.py` skips matches that have kicked off, and any club still
+waiting on an earlier result. It never changes a saved line, so running it twice is safe.
+Add `--dry-run` to look without saving. If the fixture list is ever missing, fill in a
+CSV with `Div,Date,Time,HomeTeam,AwayTeam` (Div is `E0`, dates are `dd/mm/yyyy`, times are
+UK time) and pass it with `--fixtures`.
+
+The model stays frozen all season. Don't tune it on these scores.
+
 ## Files
 
 - `src/load.py`: downloads and cleans results from football-data.co.uk
@@ -32,6 +53,9 @@ Then, in this order:
 - `src/boosting.py`: the XGBoost comparison
 - `src/calibrate.py`: checks predicted chances against what happened
 - `src/final_test.py`: the one-time 2025/26 score
+- `src/predict.py`: predicts upcoming matches with the frozen model, before kickoff
+- `src/score_predictions.py`: scores those saved predictions once results are in
+- `predictions/`: every saved prediction, only ever added to
 - `reports/`: experiment log, calibration chart and final scores
 - `tests/`: run with `.\.venv\Scripts\python -m pytest`
 
