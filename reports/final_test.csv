@@ -1,0 +1,4 @@
+model,season,accuracy,log_loss,matches
+base rates,2025,0.42632,1.08199,380
+chosen model,2025,0.48684,1.01855,380
+bookmaker,2025,0.48947,1.01855,380

@@ -11,14 +11,70 @@ python -m venv .venv
 .\.venv\Scripts\python src\baseline.py
 ```
 
+Then, in this order:
+
+```powershell
+.\.venv\Scripts\python src\validate.py      # plain Elo model against both baselines
+.\.venv\Scripts\python src\experiments.py   # one change at a time, then XGBoost
+.\.venv\Scripts\python src\calibrate.py     # calibration table and chart (after experiments.py)
+.\.venv\Scripts\python src\final_test.py    # 2025/26: already scored, so it refuses to rerun
+```
+
 ## Files
 
 - `src/load.py`: downloads and cleans results from football-data.co.uk
 - `src/baseline.py`: the scores to beat
-- `src/features.py`: pre-match features (`add_elo` is still to be written)
+- `src/features.py`: pre-match features (Elo, form, shots on target, rest days)
+- `src/train.py`: the logistic regression, and which seasons it may learn from
+- `src/validate.py`: rolling validation, 2016/17 to 2023/24
+- `src/config.py`: the starting settings and the frozen, chosen ones
+- `src/experiments.py`: tries each change and logs it, kept or not
+- `src/boosting.py`: the XGBoost comparison
+- `src/calibrate.py`: checks predicted chances against what happened
+- `src/final_test.py`: the one-time 2025/26 score
+- `reports/`: experiment log, calibration chart and final scores
 - `tests/`: run with `.\.venv\Scripts\python -m pytest`
 
 ## Rules
 
 - Features only use matches played before the one being predicted.
 - Train on seasons up to 2023/24 and tune on 2024/25. Only use 2025/26 at the end.
+
+## Results
+
+The chosen model is logistic regression on three home-minus-away gaps: Elo rating,
+points per match over the last 10 matches, and shots-on-target margin over the last 10.
+
+Log loss (lower is better):
+
+| | Rolling, 2016/17-2023/24 | 2024/25 | 2025/26 (final test) |
+|---|---|---|---|
+| Base rates | 1.0622 | 1.0836 | 1.0820 |
+| Plain Elo | 0.9627 | 0.9912 | not scored |
+| **Chosen model** | **0.9579** | **0.9929** | **1.0186** |
+| Bookmaker | 0.9422 | 0.9708 | 1.0185 |
+
+Accuracy:
+
+| | Rolling, 2016/17-2023/24 | 2024/25 | 2025/26 (final test) |
+|---|---|---|---|
+| Base rates | 45.4% | 40.8% | 42.6% |
+| Plain Elo | 55.5% | 52.1% | not scored |
+| **Chosen model** | **55.6%** | **51.1%** | **48.7%** |
+| Bookmaker | 56.4% | 54.2% | 48.9% |
+
+How to read this:
+
+- The model beats the base rates everywhere. It matched the bookmaker on 2025/26, but
+  the bookmaker was clearly ahead in the 8 rolling seasons and in 2024/25, so one level
+  season does not show the model is as good.
+- 2025/26 was hard to predict. It was the bookmaker's worst season of the 10 scored
+  here, and the model's second worst after 2020/21.
+- Shots on target was the only change that clearly helped (better in 8 of 8 seasons).
+  The new K, home advantage, summer reset and form settings each gained 0.00015 or
+  less, which could be luck. Rest days, XGBoost and recalibration were rejected.
+- On 2024/25 the chosen model was slightly worse than plain Elo. It was kept because
+  the rule, set in advance, was to choose on the rolling average only.
+- The model never makes a draw its top pick: draws almost never get above 30%.
+
+![Calibration](reports/calibration.png)

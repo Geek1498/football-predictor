@@ -1,0 +1,381 @@
+date,home,away,result,A,D,H
+2025-08-15,Liverpool,Bournemouth,H,0.1175,0.2187,0.6638
+2025-08-16,Aston Villa,Newcastle,D,0.2803,0.2688,0.4509
+2025-08-16,Brighton,Fulham,D,0.2046,0.2499,0.5454
+2025-08-16,Sunderland,West Ham,H,0.3285,0.2718,0.3997
+2025-08-16,Tottenham,Burnley,H,0.1973,0.2534,0.5494
+2025-08-16,Wolves,Man City,A,0.612,0.2317,0.1563
+2025-08-17,Chelsea,Crystal Palace,D,0.1893,0.243,0.5678
+2025-08-17,Man United,Arsenal,A,0.4908,0.2595,0.2497
+2025-08-17,Nott'm Forest,Brentford,H,0.274,0.2706,0.4554
+2025-08-18,Leeds,Everton,H,0.3846,0.2706,0.3448
+2025-08-22,West Ham,Chelsea,A,0.4731,0.2695,0.2574
+2025-08-23,Arsenal,Leeds,H,0.0626,0.1756,0.7618
+2025-08-23,Bournemouth,Wolves,H,0.2196,0.2603,0.5201
+2025-08-23,Brentford,Aston Villa,H,0.3836,0.275,0.3414
+2025-08-23,Burnley,Sunderland,H,0.2922,0.2791,0.4288
+2025-08-23,Man City,Tottenham,A,0.0739,0.1727,0.7534
+2025-08-24,Crystal Palace,Nott'm Forest,D,0.2471,0.2607,0.4923
+2025-08-24,Everton,Brighton,H,0.3927,0.2785,0.3288
+2025-08-24,Fulham,Man United,D,0.3245,0.2791,0.3964
+2025-08-25,Newcastle,Liverpool,A,0.4216,0.2665,0.3119
+2025-08-30,Chelsea,Fulham,H,0.1584,0.2302,0.6114
+2025-08-30,Leeds,Newcastle,D,0.5066,0.2588,0.2345
+2025-08-30,Man United,Burnley,H,0.1312,0.2214,0.6475
+2025-08-30,Sunderland,Brentford,H,0.3749,0.2703,0.3548
+2025-08-30,Tottenham,Bournemouth,A,0.3105,0.2748,0.4147
+2025-08-30,Wolves,Everton,A,0.3137,0.2674,0.4189
+2025-08-31,Aston Villa,Crystal Palace,A,0.2384,0.2608,0.5008
+2025-08-31,Brighton,Man City,H,0.4496,0.267,0.2834
+2025-08-31,Liverpool,Arsenal,H,0.2741,0.2724,0.4534
+2025-08-31,Nott'm Forest,West Ham,A,0.2021,0.2534,0.5445
+2025-09-13,Arsenal,Nott'm Forest,H,0.1095,0.2067,0.6838
+2025-09-13,Bournemouth,Brighton,H,0.3485,0.2776,0.3739
+2025-09-13,Brentford,Chelsea,D,0.4265,0.2733,0.3003
+2025-09-13,Crystal Palace,Sunderland,D,0.1358,0.2241,0.6401
+2025-09-13,Everton,Aston Villa,D,0.3883,0.2754,0.3363
+2025-09-13,Fulham,Leeds,H,0.1876,0.2488,0.5636
+2025-09-13,Newcastle,Wolves,H,0.1326,0.2225,0.6449
+2025-09-13,West Ham,Tottenham,A,0.2643,0.2596,0.4762
+2025-09-14,Burnley,Liverpool,A,0.6964,0.1981,0.1056
+2025-09-14,Man City,Man United,H,0.1465,0.2339,0.6196
+2025-09-20,Brighton,Tottenham,D,0.1767,0.2342,0.5891
+2025-09-20,Burnley,Nott'm Forest,D,0.4403,0.2672,0.2925
+2025-09-20,Fulham,Brentford,H,0.2874,0.2736,0.4391
+2025-09-20,Liverpool,Everton,H,0.0876,0.1926,0.7199
+2025-09-20,Man United,Chelsea,H,0.3766,0.2728,0.3506
+2025-09-20,West Ham,Crystal Palace,A,0.4179,0.2753,0.3068
+2025-09-20,Wolves,Leeds,A,0.2579,0.2663,0.4758
+2025-09-21,Arsenal,Man City,D,0.2531,0.2643,0.4825
+2025-09-21,Bournemouth,Newcastle,D,0.3571,0.2719,0.371
+2025-09-21,Sunderland,Aston Villa,D,0.4871,0.2619,0.2509
+2025-09-27,Brentford,Man United,H,0.3312,0.2785,0.3903
+2025-09-27,Chelsea,Brighton,A,0.2342,0.2644,0.5015
+2025-09-27,Crystal Palace,Liverpool,H,0.4446,0.2578,0.2976
+2025-09-27,Leeds,Bournemouth,D,0.4104,0.2723,0.3173
+2025-09-27,Man City,Burnley,H,0.0517,0.1547,0.7936
+2025-09-27,Nott'm Forest,Sunderland,A,0.1823,0.2468,0.5709
+2025-09-27,Tottenham,Wolves,D,0.2659,0.2746,0.4595
+2025-09-28,Aston Villa,Fulham,H,0.2186,0.2605,0.5208
+2025-09-28,Newcastle,Arsenal,A,0.3959,0.2696,0.3344
+2025-09-29,Everton,West Ham,D,0.2315,0.2619,0.5066
+2025-10-03,Bournemouth,Fulham,H,0.2499,0.261,0.4891
+2025-10-04,Arsenal,West Ham,H,0.0797,0.1874,0.7329
+2025-10-04,Chelsea,Liverpool,H,0.4082,0.2646,0.3272
+2025-10-04,Leeds,Tottenham,A,0.3031,0.2637,0.4332
+2025-10-04,Man United,Sunderland,H,0.1689,0.2355,0.5956
+2025-10-05,Aston Villa,Burnley,H,0.1002,0.2018,0.698
+2025-10-05,Brentford,Man City,A,0.5054,0.2581,0.2366
+2025-10-05,Everton,Crystal Palace,H,0.391,0.2789,0.33
+2025-10-05,Newcastle,Nott'm Forest,H,0.1883,0.2475,0.5642
+2025-10-05,Wolves,Brighton,D,0.4259,0.2739,0.3002
+2025-10-18,Brighton,Newcastle,H,0.3002,0.2653,0.4345
+2025-10-18,Burnley,Leeds,H,0.3766,0.2805,0.343
+2025-10-18,Crystal Palace,Bournemouth,D,0.2217,0.2513,0.5269
+2025-10-18,Fulham,Arsenal,A,0.5421,0.2518,0.206
+2025-10-18,Man City,Everton,H,0.1066,0.2075,0.6859
+2025-10-18,Nott'm Forest,Chelsea,A,0.4151,0.2732,0.3116
+2025-10-18,Sunderland,Wolves,H,0.3045,0.2719,0.4236
+2025-10-19,Liverpool,Man United,A,0.1314,0.2327,0.6359
+2025-10-19,Tottenham,Aston Villa,A,0.4245,0.2737,0.3018
+2025-10-20,West Ham,Brentford,A,0.3499,0.2728,0.3772
+2025-10-24,Leeds,West Ham,H,0.2881,0.2653,0.4467
+2025-10-25,Brentford,Liverpool,H,0.4794,0.2583,0.2623
+2025-10-25,Chelsea,Sunderland,A,0.108,0.2045,0.6875
+2025-10-25,Man United,Brighton,H,0.3427,0.2756,0.3818
+2025-10-25,Newcastle,Fulham,H,0.1719,0.2406,0.5875
+2025-10-26,Arsenal,Crystal Palace,H,0.1583,0.2411,0.6006
+2025-10-26,Aston Villa,Man City,H,0.4247,0.2734,0.3018
+2025-10-26,Bournemouth,Nott'm Forest,H,0.2191,0.2524,0.5285
+2025-10-26,Everton,Tottenham,A,0.2375,0.2591,0.5034
+2025-10-26,Wolves,Burnley,A,0.1952,0.2467,0.5581
+2025-11-01,Brighton,Leeds,H,0.1487,0.2322,0.6191
+2025-11-01,Burnley,Arsenal,A,0.7048,0.1984,0.0967
+2025-11-01,Crystal Palace,Brentford,H,0.232,0.2579,0.5101
+2025-11-01,Fulham,Wolves,H,0.2272,0.2638,0.509
+2025-11-01,Liverpool,Aston Villa,H,0.1777,0.2421,0.5803
+2025-11-01,Nott'm Forest,Man United,D,0.3457,0.2816,0.3726
+2025-11-01,Tottenham,Chelsea,A,0.4399,0.2714,0.2887
+2025-11-02,Man City,Bournemouth,H,0.1307,0.2239,0.6454
+2025-11-02,West Ham,Newcastle,H,0.4739,0.264,0.2621
+2025-11-03,Sunderland,Everton,D,0.3544,0.2742,0.3713
+2025-11-08,Chelsea,Wolves,H,0.1,0.1987,0.7013
+2025-11-08,Everton,Fulham,H,0.2666,0.2674,0.466
+2025-11-08,Sunderland,Arsenal,D,0.6392,0.2242,0.1366
+2025-11-08,Tottenham,Man United,D,0.3611,0.278,0.3609
+2025-11-08,West Ham,Burnley,H,0.1833,0.2418,0.575
+2025-11-09,Aston Villa,Bournemouth,H,0.211,0.2569,0.5321
+2025-11-09,Brentford,Newcastle,H,0.3193,0.2682,0.4125
+2025-11-09,Crystal Palace,Brighton,D,0.2746,0.267,0.4584
+2025-11-09,Man City,Liverpool,H,0.2538,0.2614,0.4848
+2025-11-09,Nott'm Forest,Leeds,H,0.2236,0.2647,0.5117
+2025-11-22,Bournemouth,West Ham,D,0.1911,0.2467,0.5622
+2025-11-22,Brighton,Brentford,H,0.2433,0.2645,0.4922
+2025-11-22,Burnley,Chelsea,A,0.6379,0.2288,0.1334
+2025-11-22,Fulham,Sunderland,H,0.2229,0.2551,0.522
+2025-11-22,Liverpool,Nott'm Forest,A,0.1134,0.213,0.6736
+2025-11-22,Newcastle,Man City,H,0.4922,0.2656,0.2422
+2025-11-22,Wolves,Crystal Palace,A,0.4795,0.2665,0.254
+2025-11-23,Arsenal,Tottenham,H,0.0705,0.1722,0.7573
+2025-11-23,Leeds,Aston Villa,A,0.5023,0.2572,0.2405
+2025-11-24,Man United,Everton,A,0.2464,0.2596,0.494
+2025-11-29,Brentford,Burnley,H,0.1072,0.1996,0.6932
+2025-11-29,Everton,Newcastle,A,0.3386,0.2726,0.3888
+2025-11-29,Man City,Leeds,H,0.0632,0.1699,0.7669
+2025-11-29,Sunderland,Bournemouth,H,0.42,0.2771,0.3029
+2025-11-29,Tottenham,Fulham,A,0.3016,0.2738,0.4246
+2025-11-30,Aston Villa,Wolves,H,0.1111,0.2106,0.6783
+2025-11-30,Chelsea,Arsenal,D,0.3991,0.2707,0.3302
+2025-11-30,Crystal Palace,Man United,A,0.2304,0.2611,0.5085
+2025-11-30,Nott'm Forest,Brighton,A,0.3614,0.278,0.3606
+2025-11-30,West Ham,Liverpool,A,0.5589,0.243,0.198
+2025-12-02,Bournemouth,Everton,A,0.2372,0.2555,0.5073
+2025-12-02,Fulham,Man City,A,0.5556,0.2501,0.1943
+2025-12-02,Newcastle,Tottenham,D,0.1754,0.2434,0.5812
+2025-12-03,Arsenal,Brentford,H,0.0994,0.1999,0.7007
+2025-12-03,Brighton,Aston Villa,A,0.2895,0.2672,0.4433
+2025-12-03,Burnley,Crystal Palace,A,0.5526,0.2527,0.1946
+2025-12-03,Leeds,Chelsea,H,0.5741,0.2452,0.1808
+2025-12-03,Liverpool,Sunderland,D,0.0857,0.192,0.7223
+2025-12-03,Wolves,Nott'm Forest,A,0.3997,0.2719,0.3284
+2025-12-04,Man United,West Ham,D,0.16,0.2279,0.6121
+2025-12-06,Aston Villa,Arsenal,H,0.4733,0.2699,0.2568
+2025-12-06,Bournemouth,Chelsea,D,0.4159,0.2754,0.3087
+2025-12-06,Everton,Nott'm Forest,H,0.2835,0.2739,0.4426
+2025-12-06,Leeds,Liverpool,D,0.5751,0.2347,0.1903
+2025-12-06,Man City,Sunderland,H,0.0714,0.1738,0.7548
+2025-12-06,Newcastle,Burnley,H,0.0885,0.1916,0.7199
+2025-12-06,Tottenham,Brentford,H,0.3574,0.28,0.3626
+2025-12-07,Brighton,West Ham,D,0.1372,0.2189,0.6439
+2025-12-07,Fulham,Crystal Palace,A,0.3346,0.2717,0.3937
+2025-12-08,Wolves,Man United,A,0.4716,0.2703,0.2581
+2025-12-13,Arsenal,Wolves,H,0.0329,0.1216,0.8455
+2025-12-13,Burnley,Fulham,A,0.4757,0.2673,0.2571
+2025-12-13,Chelsea,Everton,H,0.148,0.222,0.63
+2025-12-13,Liverpool,Brighton,H,0.1764,0.2519,0.5717
+2025-12-14,Brentford,Leeds,D,0.1955,0.2507,0.5538
+2025-12-14,Crystal Palace,Man City,A,0.4745,0.2676,0.2578
+2025-12-14,Nott'm Forest,Tottenham,H,0.2634,0.2658,0.4708
+2025-12-14,Sunderland,Newcastle,H,0.4576,0.2705,0.2719
+2025-12-14,West Ham,Aston Villa,A,0.5012,0.2628,0.236
+2025-12-15,Man United,Bournemouth,D,0.2383,0.2549,0.5068
+2025-12-20,Bournemouth,Burnley,D,0.119,0.2142,0.6667
+2025-12-20,Brighton,Sunderland,D,0.1674,0.2354,0.5972
+2025-12-20,Everton,Arsenal,A,0.603,0.2417,0.1553
+2025-12-20,Leeds,Crystal Palace,H,0.4274,0.2669,0.3057
+2025-12-20,Man City,West Ham,H,0.0584,0.1588,0.7827
+2025-12-20,Newcastle,Chelsea,D,0.3436,0.2776,0.3788
+2025-12-20,Tottenham,Liverpool,A,0.5351,0.25,0.2149
+2025-12-20,Wolves,Brentford,A,0.4592,0.2702,0.2706
+2025-12-21,Aston Villa,Man United,H,0.2201,0.2652,0.5148
+2025-12-22,Fulham,Nott'm Forest,H,0.2742,0.2672,0.4586
+2025-12-26,Man United,Newcastle,H,0.3019,0.2649,0.4332
+2025-12-27,Arsenal,Brighton,H,0.1041,0.1998,0.6961
+2025-12-27,Brentford,Bournemouth,H,0.2862,0.2674,0.4464
+2025-12-27,Burnley,Everton,D,0.4365,0.2627,0.3008
+2025-12-27,Chelsea,Aston Villa,A,0.2425,0.2547,0.5028
+2025-12-27,Liverpool,Wolves,H,0.0535,0.1582,0.7883
+2025-12-27,Nott'm Forest,Man City,A,0.5717,0.2444,0.184
+2025-12-27,West Ham,Fulham,A,0.3683,0.2775,0.3542
+2025-12-28,Crystal Palace,Tottenham,A,0.2071,0.2538,0.5391
+2025-12-28,Sunderland,Leeds,D,0.2609,0.2714,0.4677
+2025-12-30,Arsenal,Aston Villa,H,0.1517,0.2273,0.6209
+2025-12-30,Burnley,Newcastle,A,0.5401,0.2522,0.2077
+2025-12-30,Chelsea,Bournemouth,D,0.1852,0.2462,0.5686
+2025-12-30,Man United,Wolves,D,0.0928,0.1866,0.7206
+2025-12-30,Nott'm Forest,Everton,A,0.2914,0.2664,0.4421
+2025-12-30,West Ham,Brighton,D,0.4357,0.2694,0.2949
+2026-01-01,Brentford,Tottenham,D,0.2339,0.2585,0.5076
+2026-01-01,Crystal Palace,Fulham,D,0.2593,0.2715,0.4692
+2026-01-01,Liverpool,Leeds,D,0.0954,0.206,0.6986
+2026-01-01,Sunderland,Man City,D,0.6123,0.2344,0.1534
+2026-01-03,Aston Villa,Nott'm Forest,H,0.1505,0.2372,0.6123
+2026-01-03,Bournemouth,Arsenal,A,0.5523,0.2497,0.198
+2026-01-03,Brighton,Burnley,H,0.1085,0.2072,0.6842
+2026-01-03,Wolves,West Ham,H,0.3548,0.2758,0.3694
+2026-01-04,Everton,Brentford,A,0.2861,0.27,0.444
+2026-01-04,Fulham,Liverpool,D,0.467,0.2592,0.2739
+2026-01-04,Leeds,Man United,D,0.4239,0.2749,0.3012
+2026-01-04,Man City,Chelsea,D,0.1624,0.2361,0.6015
+2026-01-04,Newcastle,Crystal Palace,H,0.2054,0.247,0.5476
+2026-01-04,Tottenham,Sunderland,D,0.2701,0.2677,0.4622
+2026-01-06,West Ham,Nott'm Forest,A,0.3977,0.2829,0.3194
+2026-01-07,Bournemouth,Tottenham,H,0.2257,0.2557,0.5185
+2026-01-07,Brentford,Sunderland,H,0.2294,0.2576,0.513
+2026-01-07,Burnley,Man United,D,0.523,0.2588,0.2182
+2026-01-07,Crystal Palace,Aston Villa,D,0.4101,0.2748,0.3151
+2026-01-07,Everton,Wolves,D,0.1559,0.2349,0.6092
+2026-01-07,Fulham,Chelsea,H,0.3806,0.2693,0.3501
+2026-01-07,Man City,Brighton,D,0.1228,0.2144,0.6629
+2026-01-07,Newcastle,Leeds,H,0.1435,0.2273,0.6293
+2026-01-08,Arsenal,Liverpool,D,0.1826,0.2392,0.5782
+2026-01-17,Chelsea,Brentford,H,0.2012,0.2528,0.546
+2026-01-17,Leeds,Fulham,H,0.3493,0.2712,0.3795
+2026-01-17,Liverpool,Burnley,D,0.0528,0.1579,0.7892
+2026-01-17,Man United,Man City,H,0.4543,0.2597,0.2861
+2026-01-17,Nott'm Forest,Arsenal,D,0.5938,0.2355,0.1708
+2026-01-17,Sunderland,Crystal Palace,H,0.3296,0.2708,0.3997
+2026-01-17,Tottenham,West Ham,A,0.1816,0.2388,0.5796
+2026-01-18,Aston Villa,Everton,A,0.1618,0.2383,0.5999
+2026-01-18,Wolves,Newcastle,D,0.5536,0.2525,0.1939
+2026-01-19,Brighton,Bournemouth,D,0.273,0.2747,0.4523
+2026-01-24,Bournemouth,Liverpool,H,0.4657,0.2655,0.2687
+2026-01-24,Burnley,Tottenham,D,0.4601,0.2724,0.2675
+2026-01-24,Fulham,Brighton,H,0.3384,0.2708,0.3908
+2026-01-24,Man City,Wolves,H,0.0575,0.1645,0.778
+2026-01-24,West Ham,Sunderland,H,0.3679,0.2781,0.3539
+2026-01-25,Arsenal,Man United,A,0.1238,0.2246,0.6515
+2026-01-25,Brentford,Nott'm Forest,A,0.2617,0.2695,0.4688
+2026-01-25,Crystal Palace,Chelsea,A,0.3795,0.2744,0.3461
+2026-01-25,Newcastle,Aston Villa,A,0.2797,0.2587,0.4616
+2026-01-26,Everton,Leeds,D,0.2217,0.2649,0.5134
+2026-01-31,Brighton,Everton,D,0.2361,0.2633,0.5006
+2026-01-31,Chelsea,West Ham,H,0.127,0.2228,0.6502
+2026-01-31,Leeds,Arsenal,A,0.6191,0.226,0.1549
+2026-01-31,Liverpool,Newcastle,H,0.2022,0.2575,0.5403
+2026-01-31,Wolves,Bournemouth,A,0.4543,0.2657,0.28
+2026-02-01,Aston Villa,Brentford,A,0.162,0.2376,0.6005
+2026-02-01,Man United,Fulham,H,0.193,0.2408,0.5662
+2026-02-01,Nott'm Forest,Crystal Palace,D,0.2633,0.2574,0.4793
+2026-02-01,Tottenham,Man City,D,0.5309,0.2483,0.2208
+2026-02-02,Sunderland,Burnley,H,0.1376,0.221,0.6414
+2026-02-06,Leeds,Nott'm Forest,H,0.3388,0.2716,0.3896
+2026-02-07,Arsenal,Sunderland,H,0.0721,0.1763,0.7515
+2026-02-07,Bournemouth,Aston Villa,D,0.3947,0.2707,0.3346
+2026-02-07,Burnley,West Ham,A,0.4067,0.2765,0.3168
+2026-02-07,Fulham,Everton,A,0.3061,0.2721,0.4217
+2026-02-07,Man United,Tottenham,H,0.1989,0.2514,0.5497
+2026-02-07,Newcastle,Brentford,A,0.2142,0.2525,0.5333
+2026-02-07,Wolves,Chelsea,A,0.5259,0.2474,0.2268
+2026-02-08,Brighton,Crystal Palace,A,0.2347,0.2585,0.5067
+2026-02-08,Liverpool,Man City,A,0.2985,0.2683,0.4331
+2026-02-10,Chelsea,Leeds,D,0.1519,0.2403,0.6078
+2026-02-10,Everton,Bournemouth,A,0.282,0.2715,0.4465
+2026-02-10,Tottenham,Newcastle,A,0.3654,0.271,0.3635
+2026-02-10,West Ham,Man United,D,0.4962,0.2687,0.2351
+2026-02-11,Aston Villa,Brighton,H,0.1899,0.248,0.5621
+2026-02-11,Crystal Palace,Burnley,A,0.1001,0.2014,0.6985
+2026-02-11,Man City,Fulham,H,0.0965,0.2006,0.7029
+2026-02-11,Nott'm Forest,Wolves,D,0.1667,0.2413,0.592
+2026-02-11,Sunderland,Liverpool,A,0.5031,0.2581,0.2388
+2026-02-12,Brentford,Arsenal,D,0.5434,0.2515,0.2051
+2026-02-18,Wolves,Arsenal,D,0.7103,0.1931,0.0966
+2026-02-21,Aston Villa,Leeds,D,0.1262,0.2249,0.6489
+2026-02-21,Brentford,Brighton,A,0.2803,0.2662,0.4535
+2026-02-21,Chelsea,Burnley,D,0.0656,0.1696,0.7648
+2026-02-21,Man City,Newcastle,H,0.1437,0.2319,0.6244
+2026-02-21,West Ham,Bournemouth,D,0.416,0.2739,0.3101
+2026-02-22,Crystal Palace,Wolves,H,0.1567,0.2422,0.6012
+2026-02-22,Nott'm Forest,Liverpool,A,0.472,0.2604,0.2675
+2026-02-22,Sunderland,Fulham,A,0.2867,0.2684,0.4449
+2026-02-22,Tottenham,Arsenal,A,0.5994,0.2339,0.1667
+2026-02-23,Everton,Man United,A,0.3562,0.2803,0.3635
+2026-02-27,Wolves,Aston Villa,H,0.5819,0.2344,0.1836
+2026-02-28,Bournemouth,Sunderland,D,0.2111,0.2538,0.535
+2026-02-28,Burnley,Brentford,A,0.5303,0.2579,0.2118
+2026-02-28,Leeds,Man City,A,0.5845,0.2361,0.1794
+2026-02-28,Liverpool,West Ham,H,0.0776,0.1824,0.74
+2026-02-28,Newcastle,Everton,A,0.2311,0.2602,0.5088
+2026-03-01,Arsenal,Chelsea,H,0.1283,0.2146,0.6571
+2026-03-01,Brighton,Nott'm Forest,H,0.2183,0.2592,0.5225
+2026-03-01,Fulham,Tottenham,H,0.2421,0.2653,0.4926
+2026-03-01,Man United,Crystal Palace,H,0.1945,0.2401,0.5654
+2026-03-03,Bournemouth,Brentford,D,0.2911,0.2706,0.4383
+2026-03-03,Everton,Burnley,H,0.1087,0.2042,0.6872
+2026-03-03,Leeds,Sunderland,A,0.311,0.2734,0.4156
+2026-03-03,Wolves,Liverpool,H,0.6385,0.2195,0.1419
+2026-03-04,Aston Villa,Chelsea,A,0.2352,0.2608,0.504
+2026-03-04,Brighton,Arsenal,A,0.5126,0.2562,0.2312
+2026-03-04,Fulham,West Ham,A,0.1745,0.24,0.5856
+2026-03-04,Man City,Nott'm Forest,D,0.0957,0.2051,0.6992
+2026-03-04,Newcastle,Man United,H,0.335,0.2791,0.3859
+2026-03-05,Tottenham,Crystal Palace,A,0.2996,0.2638,0.4365
+2026-03-14,Arsenal,Everton,H,0.0918,0.1958,0.7124
+2026-03-14,Burnley,Bournemouth,D,0.5318,0.2567,0.2116
+2026-03-14,Chelsea,Newcastle,A,0.2314,0.2618,0.5068
+2026-03-14,Sunderland,Brighton,A,0.3731,0.2758,0.3511
+2026-03-14,West Ham,Man City,D,0.6332,0.2234,0.1435
+2026-03-15,Crystal Palace,Leeds,D,0.2239,0.2633,0.5128
+2026-03-15,Liverpool,Tottenham,D,0.098,0.2011,0.7009
+2026-03-15,Man United,Aston Villa,H,0.2925,0.2594,0.4482
+2026-03-15,Nott'm Forest,Fulham,D,0.304,0.2704,0.4256
+2026-03-16,Brentford,Wolves,D,0.1342,0.2228,0.643
+2026-03-20,Bournemouth,Man United,D,0.383,0.2811,0.3359
+2026-03-21,Brighton,Liverpool,H,0.403,0.2711,0.326
+2026-03-21,Everton,Chelsea,H,0.3615,0.2722,0.3663
+2026-03-21,Fulham,Burnley,H,0.1116,0.2056,0.6828
+2026-03-21,Leeds,Brentford,D,0.3797,0.2727,0.3477
+2026-03-22,Aston Villa,West Ham,H,0.1181,0.2165,0.6653
+2026-03-22,Newcastle,Sunderland,A,0.1872,0.2487,0.5641
+2026-03-22,Tottenham,Nott'm Forest,A,0.2893,0.2695,0.4412
+2026-04-10,West Ham,Wolves,H,0.2473,0.2658,0.4869
+2026-04-11,Arsenal,Bournemouth,A,0.0934,0.1976,0.7091
+2026-04-11,Brentford,Everton,D,0.2708,0.2695,0.4597
+2026-04-11,Burnley,Brighton,A,0.5866,0.2426,0.1709
+2026-04-11,Liverpool,Fulham,H,0.1372,0.2244,0.6383
+2026-04-12,Chelsea,Man City,A,0.4557,0.2683,0.2759
+2026-04-12,Crystal Palace,Newcastle,H,0.3383,0.274,0.3877
+2026-04-12,Nott'm Forest,Aston Villa,D,0.4299,0.2665,0.3037
+2026-04-12,Sunderland,Tottenham,H,0.2402,0.2609,0.4989
+2026-04-13,Man United,Leeds,A,0.1492,0.2278,0.623
+2026-04-18,Brentford,Fulham,D,0.2634,0.2702,0.4665
+2026-04-18,Chelsea,Man United,A,0.2969,0.2803,0.4228
+2026-04-18,Leeds,Wolves,H,0.1914,0.2476,0.561
+2026-04-18,Newcastle,Bournemouth,A,0.2745,0.2722,0.4534
+2026-04-18,Tottenham,Brighton,D,0.4258,0.2703,0.3039
+2026-04-19,Aston Villa,Sunderland,H,0.1485,0.2316,0.62
+2026-04-19,Everton,Liverpool,A,0.3993,0.2685,0.3322
+2026-04-19,Man City,Arsenal,H,0.2951,0.271,0.4339
+2026-04-19,Nott'm Forest,Burnley,H,0.1295,0.2188,0.6517
+2026-04-20,Crystal Palace,West Ham,D,0.2043,0.2553,0.5404
+2026-04-21,Brighton,Chelsea,H,0.288,0.2657,0.4463
+2026-04-22,Bournemouth,Leeds,D,0.1926,0.249,0.5584
+2026-04-22,Burnley,Man City,A,0.7297,0.1846,0.0857
+2026-04-24,Sunderland,Nott'm Forest,A,0.3103,0.2744,0.4153
+2026-04-25,Arsenal,Newcastle,H,0.1163,0.2129,0.6708
+2026-04-25,Fulham,Aston Villa,H,0.3948,0.2692,0.336
+2026-04-25,Liverpool,Crystal Palace,H,0.1362,0.2228,0.641
+2026-04-25,West Ham,Everton,H,0.3983,0.2757,0.326
+2026-04-25,Wolves,Tottenham,A,0.3695,0.2752,0.3553
+2026-04-27,Man United,Brentford,H,0.207,0.2476,0.5454
+2026-05-01,Leeds,Burnley,H,0.1504,0.2315,0.6182
+2026-05-02,Arsenal,Fulham,H,0.1109,0.2138,0.6753
+2026-05-02,Brentford,West Ham,H,0.186,0.246,0.5681
+2026-05-02,Newcastle,Brighton,H,0.3238,0.2768,0.3994
+2026-05-02,Wolves,Sunderland,D,0.4096,0.2712,0.3193
+2026-05-03,Aston Villa,Tottenham,A,0.1425,0.2327,0.6248
+2026-05-03,Bournemouth,Crystal Palace,H,0.2083,0.2495,0.5422
+2026-05-03,Man United,Liverpool,H,0.3206,0.2638,0.4156
+2026-05-04,Chelsea,Nott'm Forest,A,0.2325,0.2691,0.4984
+2026-05-04,Everton,Man City,D,0.5394,0.2515,0.2091
+2026-05-09,Brighton,Wolves,H,0.102,0.2002,0.6978
+2026-05-09,Fulham,Bournemouth,A,0.3437,0.2762,0.3801
+2026-05-09,Liverpool,Chelsea,D,0.1902,0.2449,0.565
+2026-05-09,Man City,Brentford,H,0.1052,0.2027,0.6921
+2026-05-09,Sunderland,Man United,D,0.4573,0.2715,0.2712
+2026-05-10,Burnley,Aston Villa,D,0.5975,0.2328,0.1697
+2026-05-10,Crystal Palace,Everton,D,0.3467,0.2791,0.3742
+2026-05-10,Nott'm Forest,Newcastle,D,0.3126,0.2701,0.4173
+2026-05-10,West Ham,Arsenal,A,0.6322,0.2243,0.1435
+2026-05-11,Tottenham,Leeds,D,0.2952,0.2704,0.4344
+2026-05-13,Man City,Crystal Palace,H,0.0736,0.1738,0.7526
+2026-05-15,Aston Villa,Liverpool,H,0.3366,0.274,0.3894
+2026-05-17,Brentford,Crystal Palace,D,0.2326,0.2594,0.508
+2026-05-17,Everton,Sunderland,A,0.199,0.248,0.553
+2026-05-17,Leeds,Brighton,H,0.3739,0.2745,0.3516
+2026-05-17,Man United,Nott'm Forest,H,0.1836,0.2445,0.5719
+2026-05-17,Newcastle,West Ham,H,0.1695,0.2391,0.5914
+2026-05-17,Wolves,Fulham,D,0.4341,0.2676,0.2982
+2026-05-18,Arsenal,Burnley,H,0.0324,0.1272,0.8404
+2026-05-19,Bournemouth,Man City,D,0.4961,0.2609,0.2431
+2026-05-19,Chelsea,Tottenham,H,0.1942,0.26,0.5457
+2026-05-24,Brighton,Man United,A,0.3146,0.2689,0.4164
+2026-05-24,Burnley,Wolves,D,0.3301,0.2767,0.3932
+2026-05-24,Crystal Palace,Arsenal,A,0.5629,0.2466,0.1905
+2026-05-24,Fulham,Newcastle,H,0.3264,0.2727,0.4008
+2026-05-24,Liverpool,Brentford,D,0.1725,0.2437,0.5838
+2026-05-24,Man City,Aston Villa,A,0.124,0.211,0.6649
+2026-05-24,Nott'm Forest,Bournemouth,D,0.3758,0.275,0.3493
+2026-05-24,Sunderland,Chelsea,H,0.3886,0.269,0.3424
+2026-05-24,Tottenham,Everton,H,0.3458,0.2708,0.3834
+2026-05-24,West Ham,Leeds,H,0.3276,0.2754,0.397
