@@ -1,10 +1,9 @@
 """Scores that any model has to beat.
 
-Run:  python src/baseline.py          (tuning season, 2024/25)
-      python src/baseline.py --test   (2025/26: save this for the very end)
-"""
-import sys
+Run:  python src/baseline.py   (tuning season, 2024/25)
 
+2025/26 is only ever scored by final_test.py.
+"""
 import pandas as pd
 from sklearn.metrics import accuracy_score, log_loss
 
@@ -42,7 +41,7 @@ def bookmaker(rows: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     df = pd.read_csv(MATCHES, parse_dates=["date"])
     train = df[df["season"] <= TRAIN_UNTIL]
-    season = TEST_SEASON if "--test" in sys.argv else TUNE_SEASON
+    season = TUNE_SEASON
     rows = df[(df["season"] == season)].dropna(subset=["odds_h", "odds_d", "odds_a"])
 
     print("How training matches ended:")

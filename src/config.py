@@ -21,3 +21,10 @@ CHOSEN_CONFIG = {
     "shots_window": 10,
     "rest": False,
 }
+
+# FROZEN before 2025/26 was scored. Do not change anything here because of that result.
+#   Model:     logistic regression (train.make_logistic), no recalibration
+#   Features:  elo_diff, form_diff and sot_diff, built with CHOSEN_CONFIG above
+#   Training:  refit on 2007/08 to 2024/25 (2005/06 and 2006/07 only warm up ratings)
+#   Rejected:  rest days, XGBoost, temperature recalibration
+#   Never used: bookmaker odds as a feature; any 2026/27 match
