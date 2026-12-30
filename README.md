@@ -59,7 +59,7 @@ The model stays frozen all season. Don't tune it on these scores.
 - `src/score_predictions.py`: scores those saved predictions once results are in
 - `src/simulate.py`: plays out the rest of the season 10,000 times
 - `src/backtest_simulator.py`: checks the simulator on eight past seasons
-- `src/build_page.py`: puts the saved numbers into `src/page_template.html`
+- `src/build_page.py`: puts the saved numbers, and why the model leans each way, into `src/page_template.html`
 - `docs/index.html`: the page, with This round, Track record and Season outlook views
 - `docs/page-process.bpmn`: how the page is updated and read (open it at demo.bpmn.io)
 - `predictions/`: every saved prediction and season outlook, only ever added to

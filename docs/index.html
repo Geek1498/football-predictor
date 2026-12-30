@@ -1,101 +1,138 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Premier League match predictor</title>
-<meta name="claude:search" content="Premier League prediction page with three views: chances for the next round of matches, a track record against the bookmaker, and a simulated season outlook showing title, top four and relegation chances for all 20 clubs. Sky blue header, orange and blue bars. A football forecast dashboard.">
+<meta name="claude:search" content="Premier League prediction page with three views: chances and a short reason for each match in the next round, a track record against the bookmaker, and a simulated season outlook with the title race, likely final points, and top four and relegation chances for all 20 clubs. Sky blue header, club-colour discs, large orange and blue percentages. A football forecast dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e9f1f8);--soft:light-dark(#50627a,#a9bbcd);--line:light-dark(#ccd8e3,#2b3f56);--sky:light-dark(#4fb3e8,#134a6d);--skyink:light-dark(#10223a,#f2f8fc);--home:light-dark(#f26a0a,#ff8a35);--draw:light-dark(#a3adb8,#7b8997);--away:light-dark(#1769b5,#5aaeee);--tint:light-dark(#e9f5fc,#10263b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e9f1f8);--soft:light-dark(#50627a,#a9bbcd);--line:light-dark(#ccd8e3,#2b3f56);--sky:light-dark(#4fb3e8,#134a6d);--skyink:light-dark(#10223a,#f2f8fc);--home:light-dark(#f7812b,#ff8a35);--draw:light-dark(#a3adb8,#8f9dac);--away:light-dark(#1769b5,#5aaeee);--onaway:light-dark(#ffffff,#0b1726);--tint:light-dark(#edf5fa,#12243a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
 p{margin:12px 0;max-width:68ch}[hidden]{display:none!important}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.sky{background:var(--sky);color:var(--skyink)}.tint{background:var(--tint)}
-header{background:var(--sky);color:var(--skyink);padding:20px max(5vw,16px) 0}
-header p{margin:0 0 14px;font-weight:600}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;padding:11px 16px;min-height:46px;border-radius:8px 8px 0 0}
+.in{max-width:1160px;margin:auto}.band,header,.top{padding-inline:max(5vw,16px)}.band{padding-block:clamp(24px,4vw,44px)}
+header,.top{background:var(--sky);color:var(--skyink)}header{padding-top:18px}
+header .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+header p{margin:0;font-weight:600}
+nav{display:flex;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--bg) 34%,transparent)}
+nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 18px;min-height:44px;border-radius:22px;white-space:nowrap}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
-:focus-visible{outline:3px solid var(--home);outline-offset:-3px}
-.note{color:var(--soft);font-size:14px}
-.key{display:inline-flex;align-items:center;gap:6px;margin-right:18px}.key i{width:12px;height:12px;border-radius:3px}
+.top{padding-block:clamp(28px,4vw,48px)}.top p{margin-bottom:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{color:var(--soft);font-size:14px}.gap{margin-top:48px}
+.day{margin:36px 0 14px}.day:first-child{margin-top:0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px}
+.match{background:var(--tint);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 14px;align-items:center;text-align:center}
+.trio>:first-child{text-align:left;justify-self:start}.trio>:last-child{text-align:right;justify-self:end}
+.team{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;line-height:1.15}.team:last-child{flex-direction:row-reverse}
+.disc{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.time{font:700 21px/1 Archivo,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}.time.wait{font-size:14px;color:var(--soft)}
+.pct{margin:16px 0 12px;font-variant-numeric:tabular-nums}
+.pct b{display:inline-block;font-size:30px;line-height:46px;height:46px;font-stretch:80%;margin-bottom:4px;border-radius:9px}
+.pct span span{display:block;font-size:13px;color:var(--soft)}
+.pct .on{font-size:38px;padding:0 11px}
+.on.h{color:#10223a}.on.d{color:#10223a}.on.a{color:var(--onaway)}
 .h{background:var(--home)}.d{background:var(--draw)}.a{background:var(--away)}
-.day{margin:32px 0 4px}
-.match{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
-.names{display:flex;justify-content:space-between;gap:12px;font:600 19px/1.2 Outfit,sans-serif}.names span:last-child{text-align:right}
-.bar{display:flex;gap:2px;height:26px;margin:8px 0 4px}.bar i:first-child{border-radius:4px 0 0 4px}.bar i:last-child{border-radius:0 4px 4px 0}
-.nums{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-weight:600}
-.side{font-size:14px;align-self:center}.side b{display:block;font-size:16px}
+.bar{display:flex;gap:3px;height:10px}.bar i:first-child{border-radius:5px 0 0 5px}.bar i:last-child{border-radius:0 5px 5px 0}
+.why{margin:16px 0 0}.match .note{margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin:24px 0}
-.cards b{display:block;font:600 clamp(30px,6vw,52px)/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
-.club{display:grid;grid-template-columns:28px 126px 44px minmax(120px,1fr) 64px 64px 84px;gap:10px;align-items:center;min-height:42px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cards b{display:block;font-size:clamp(32px,6vw,56px);line-height:1.1;font-stretch:80%;font-variant-numeric:tabular-nums}
+.race{margin:20px 0 0;padding:0;list-style:none}
+.race li{display:grid;grid-template-columns:28px minmax(90px,170px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:19px}
+.race .t{height:12px}.race .t i{display:block;height:100%;min-width:4px;border-radius:6px;background:var(--home)}
+.race b{display:block;font-size:clamp(30px,5vw,44px);line-height:1;font-stretch:80%;font-variant-numeric:tabular-nums;text-align:right}
+.race small{display:block;font-size:13px;font-weight:400;color:var(--soft);text-align:right}
+.club{display:grid;grid-template-columns:24px 28px 132px 44px minmax(120px,1fr) 64px 84px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .club>*{text-align:right}.club .n{text-align:left;font-weight:600}.club .r{text-align:left}
-.heads{font-weight:600;font-size:14px;align-items:end;padding-bottom:6px}
-.zero{color:var(--soft)}.hot{font-weight:600;border-radius:4px;padding:3px 6px;margin-right:-6px}
-.r{position:relative;height:24px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
-.r i{position:absolute;top:8px;height:8px;border-radius:4px;background:var(--away)}
-.r s{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
-.axis{position:relative;height:20px;text-align:left!important;font-weight:400;color:var(--soft)}.axis span{position:absolute;transform:translateX(-50%)}
-.cut{border-bottom:2px dashed var(--soft)}
+.club .disc{width:22px;height:22px}
+.heads{font-weight:600;font-size:14px;align-items:end;padding-bottom:6px}.heads .n{grid-column:2/4}
+.zero{color:var(--soft)}.hot{font-weight:700;border-radius:6px;padding:4px 7px;margin-right:-7px}
+.r{position:relative;height:26px}
+.r i{position:absolute;top:12px;height:2px;background:var(--away)}
+.r i::before,.r i::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--away)}.r i::before{left:-4px}.r i::after{right:-4px}
+.r s{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.axis{height:20px;font-weight:400;color:var(--soft)}.axis span{position:absolute;transform:translateX(-50%)}
+.cut{border-bottom:3px solid var(--ink)}
 details{border-top:1px solid var(--line);padding:6px 0}details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;padding:10px 0}
+.foot{background:var(--sky);color:var(--skyink)}.foot p{margin:0}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 10px;border-radius:6px;max-width:260px;z-index:9}
-@media(max-width:760px){.match{grid-template-columns:minmax(0,1fr)}.side b{display:inline;margin-right:6px}
-.club{grid-template-columns:22px minmax(0,1fr) 34px 50px 50px 70px;gap:0 6px;padding:8px 0;font-size:15px}.club .r{grid-column:2/-1;grid-row:2}.heads .r{display:none}.heads{font-size:13px}nav a{padding:11px 9px;font-size:15px}nav{gap:0}}
+@media(max-width:760px){header{padding-top:14px}nav{width:100%}nav a{flex:auto;text-align:center;padding:11px 6px;font-size:15px}
+.match{padding:16px}.team{flex-direction:column;align-items:flex-start;gap:6px;font-size:17px}.team:last-child{flex-direction:column;align-items:flex-end}
+.race li{grid-template-columns:28px minmax(0,1fr) auto}.race .t{grid-column:1/-1;grid-row:2}
+.club{grid-template-columns:20px 22px minmax(0,1fr) 34px 52px 74px;gap:0 8px;padding:9px 0;font-size:15px}.club .r{grid-column:3/-1;grid-row:2}.heads .r{display:none}.heads{font-size:13px}}
 </style></head><body>
 <header><div class="in"><p>Premier League match predictor</p>
 <nav aria-label="Views"><a href="#this-round">This round</a><a href="#track-record">Track record</a><a href="#season-outlook">Season outlook</a></nav></div></header>
 
 <main>
-<section class="band" id="v-this-round"><div class="in">
-<h1 id="roundTitle"></h1><p id="roundIntro"></p>
-<p><span class="key"><i class="h"></i>Home win</span><span class="key"><i class="d"></i>Draw</span><span class="key"><i class="a"></i>Away win</span></p>
+<section id="v-this-round">
+<div class="top"><div class="in"><h1 id="roundTitle"></h1><p id="roundIntro"></p></div></div>
+<div class="band"><div class="in">
 <div id="round"></div>
-<h2 style="margin-top:44px">Reading the chances</h2>
+<h2 class="gap">Reading the chances</h2>
 <p>A 60% favourite should fail to win about 4 times in 10, so one upset doesn't make the model wrong. What counts is whether its percentages hold up over many matches.</p>
-<details><summary>How this works</summary><p>The model compares the two clubs on long-term strength (Elo), points from the last 10 matches, and shots on target in the last 10. It learned how much each one matters from seasons 2007/08 to 2024/25 and has stayed the same since. It doesn't know about injuries, line-ups or transfers.</p><p>Bookmaker chances come from Bet365 odds with the bookmaker's margin taken out. The model never sees them.</p></details>
-</div></section>
+<details><summary>How this works</summary><p>The model compares the two clubs on long-term strength (Elo), points from the last 10 matches, and shots on target in the last 10. It learned how much each one matters from seasons 2007/08 to 2024/25 and has stayed the same since. It doesn't know about injuries, line-ups or transfers.</p><p>The reason under each match names what moved the model most, biggest first. Points from the last 10 matches are left out of the reasons, because they usually move the chances least, and slightly the opposite way from what you'd expect: strength and shots already cover most of what they say.</p><p>Bookmaker chances come from Bet365 odds with the bookmaker's margin taken out. The model never sees them.</p></details>
+</div></div></section>
 
-<section class="band" id="v-track-record" hidden><div class="in">
-<h1 id="trackTitle"></h1><p id="trackIntro"></p>
-<div id="live"></div><div id="scored"></div>
-<h2 style="margin-top:44px" id="testTitle"></h2><p id="testIntro"></p>
+<section id="v-track-record" hidden>
+<div class="top"><div class="in"><h1 id="trackTitle"></h1><p id="trackIntro"></p></div></div>
+<div class="band"><div class="in">
+<div id="live"></div><div id="scored" class="list"></div>
+<h2 id="testTitle"></h2><p id="testIntro"></p>
 <div class="cards" id="test"></div>
 <details><summary>How this works</summary><p>A prediction only counts if it was saved before kickoff. "Picked right" means the most likely result was the one that happened. Always picking the home team is the simplest guess there is, so a useful model has to beat it.</p><p>Picking right ignores how confident a prediction was, so we also use log loss. It punishes confident mistakes the most, and lower is better.</p><p id="testLoss"></p></details>
-</div></section>
+</div></div></section>
 
-<section class="band" id="v-season-outlook" hidden><div class="in">
-<h1 id="outTitle"></h1><p id="outIntro"></p>
-<div id="table" style="margin-top:28px"></div>
-<p class="note" id="outNote"></p>
-<h2 style="margin-top:44px">How far to trust it</h2>
+<section id="v-season-outlook" hidden>
+<div class="top"><div class="in"><h1 id="outTitle"></h1><p id="outIntro"></p></div></div>
+<div class="band"><div class="in">
+<h2>Title race</h2><ol class="race" id="race"></ol><p class="note" id="raceNote"></p>
+<h2 class="gap">Where each club could finish</h2><p class="note" id="outNote"></p>
+<div id="table" style="margin-top:20px"></div>
+<h2 class="gap">How far to trust it</h2>
 <p id="trust"></p>
 <details><summary>How this works</summary><p>For every match left, the model gives a home, draw and away chance. We draw a result for each match, add up the final table, and repeat. If a club goes down in 2,300 of 10,000 runs, its relegation chance is 23%.</p><p>Clubs level on points are split by goal difference, then goals scored. The model doesn't predict scores, so each run borrows one from a past match that ended the same way.</p><p>Every club keeps today's strength until May. January signings, injuries and changes of manager are not included, and nor are points deductions.</p></details>
-</div></section>
+</div></div></section>
 </main>
-<section class="band tint"><div class="in"><p style="margin:0">A learning project, not betting advice. Results and odds from football-data.co.uk.</p></div></section>
+<div class="band foot"><div class="in"><p>A learning project, not betting advice. Results and odds from football-data.co.uk.</p></div></div>
 <div id="tip" hidden></div>
 <script>{
-const D={"season":"2026/27","upcoming":[{"home":"Coventry","away":"Brentford","kickoff":"2026-12-30T19:30:00+00:00","model":[0.3449,0.2693,0.3858],"book":[0.226,0.2315,0.5424]},{"home":"Crystal Palace","away":"Bournemouth","kickoff":"2026-12-30T19:30:00+00:00","model":[0.269,0.2779,0.453],"book":[0.266,0.2553,0.4787]},{"home":"Fulham","away":"Arsenal","kickoff":"2026-12-30T19:30:00+00:00","model":[0.1487,0.228,0.6232],"book":[0.1463,0.2196,0.634]},{"home":"Man United","away":"Sunderland","kickoff":"2026-12-30T19:30:00+00:00","model":[0.5806,0.241,0.1783],"book":[0.6068,0.22,0.1732]},{"home":"Newcastle","away":"Nott'm Forest","kickoff":"2026-12-30T19:30:00+00:00","model":[0.482,0.2674,0.2506],"book":[0.4509,0.2706,0.2785]},{"home":"Aston Villa","away":"Liverpool","kickoff":"2026-12-30T20:15:00+00:00","model":[0.4098,0.2726,0.3176],"book":[0.3716,0.2494,0.379]},{"home":"Ipswich","away":"Chelsea","kickoff":"2026-12-30T20:15:00+00:00","model":[0.2038,0.2561,0.5401],"book":[0.182,0.2207,0.5973]}],"scored":[],"live":null,"test":{"season":"2025/26","matches":380,"scores":[{"name":"base rates","accuracy":0.4263,"log_loss":1.082},{"name":"chosen model","accuracy":0.4868,"log_loss":1.0186},{"name":"bookmaker","accuracy":0.4895,"log_loss":1.0186}]},"outlook":{"as_of":"2026-12-27","matches_played":170,"runs":10000,"clubs":[{"club":"Arsenal","position_now":1,"played":17,"points_now":38,"gd_now":14,"p_title":0.777,"p_top4":0.9996,"p_relegated":0.0,"points_avg":83.8,"points_low":77,"points_high":90},{"club":"Man City","position_now":2,"played":17,"points_now":34,"gd_now":12,"p_title":0.2016,"p_top4":0.9885,"p_relegated":0.0,"points_avg":77.3,"points_low":70,"points_high":84},{"club":"Brighton","position_now":3,"played":17,"points_now":33,"gd_now":25,"p_title":0.0144,"p_top4":0.7682,"p_relegated":0.0,"points_avg":67.9,"points_low":61,"points_high":75},{"club":"Liverpool","position_now":4,"played":17,"points_now":30,"gd_now":7,"p_title":0.0058,"p_top4":0.6666,"p_relegated":0.0,"points_avg":66.7,"points_low":59,"points_high":74},{"club":"Aston Villa","position_now":5,"played":17,"points_now":28,"gd_now":8,"p_title":0.0009,"p_top4":0.2978,"p_relegated":0.0,"points_avg":61.7,"points_low":54,"points_high":69},{"club":"Leeds","position_now":6,"played":17,"points_now":27,"gd_now":8,"p_title":0.0,"p_top4":0.0519,"p_relegated":0.0005,"points_avg":54.9,"points_low":47,"points_high":62},{"club":"Brentford","position_now":7,"played":17,"points_now":26,"gd_now":12,"p_title":0.0001,"p_top4":0.0397,"p_relegated":0.0009,"points_avg":54.3,"points_low":47,"points_high":61},{"club":"Chelsea","position_now":8,"played":17,"points_now":26,"gd_now":3,"p_title":0.0002,"p_top4":0.1108,"p_relegated":0.0001,"points_avg":58.0,"points_low":51,"points_high":65},{"club":"Hull","position_now":9,"played":17,"points_now":25,"gd_now":6,"p_title":0.0,"p_top4":0.0016,"p_relegated":0.0186,"points_avg":47.2,"points_low":40,"points_high":54},{"club":"Newcastle","position_now":10,"played":17,"points_now":25,"gd_now":3,"p_title":0.0,"p_top4":0.0266,"p_relegated":0.001,"points_avg":53.1,"points_low":46,"points_high":60},{"club":"Tottenham","position_now":11,"played":17,"points_now":23,"gd_now":1,"p_title":0.0,"p_top4":0.0032,"p_relegated":0.0143,"points_avg":48.4,"points_low":41,"points_high":56},{"club":"Bournemouth","position_now":12,"played":17,"points_now":23,"gd_now":-1,"p_title":0.0,"p_top4":0.0439,"p_relegated":0.0009,"points_avg":54.6,"points_low":47,"points_high":62},{"club":"Nott'm Forest","position_now":13,"played":17,"points_now":18,"gd_now":-6,"p_title":0.0,"p_top4":0.0006,"p_relegated":0.0521,"points_avg":45.2,"points_low":38,"points_high":52},{"club":"Everton","position_now":14,"played":17,"points_now":18,"gd_now":-7,"p_title":0.0,"p_top4":0.0002,"p_relegated":0.1081,"points_avg":42.8,"points_low":36,"points_high":50},{"club":"Sunderland","position_now":15,"played":17,"points_now":17,"gd_now":-9,"p_title":0.0,"p_top4":0.0,"p_relegated":0.2184,"points_avg":40.3,"points_low":33,"points_high":47},{"club":"Coventry","position_now":16,"played":17,"points_now":16,"gd_now":-19,"p_title":0.0,"p_top4":0.0,"p_relegated":0.5252,"points_avg":36.3,"points_low":30,"points_high":43},{"club":"Man United","position_now":17,"played":17,"points_now":14,"gd_now":-12,"p_title":0.0,"p_top4":0.0008,"p_relegated":0.0721,"points_avg":44.4,"points_low":37,"points_high":52},{"club":"Fulham","position_now":18,"played":17,"points_now":13,"gd_now":-12,"p_title":0.0,"p_top4":0.0,"p_relegated":0.4058,"points_avg":37.4,"points_low":30,"points_high":45},{"club":"Crystal Palace","position_now":19,"played":17,"points_now":13,"gd_now":-16,"p_title":0.0,"p_top4":0.0,"p_relegated":0.6596,"points_avg":34.2,"points_low":27,"points_high":41},{"club":"Ipswich","position_now":20,"played":17,"points_now":13,"gd_now":-17,"p_title":0.0,"p_top4":0.0,"p_relegated":0.9224,"points_avg":29.0,"points_low":23,"points_high":35}]},"backtest":{"seasons":8,"clubs":160,"inside":0.725,"miss":5.0}};
+const D={"season":"2026/27","upcoming":[{"home":"Coventry","away":"Brentford","kickoff":"2026-12-30T19:30:00+00:00","model":[0.3449,0.2693,0.3858],"book":[0.226,0.2315,0.5424],"why":{"strength":-0.764,"form":0.126,"shots":0.024,"home":0.502}},{"home":"Crystal Palace","away":"Bournemouth","kickoff":"2026-12-30T19:30:00+00:00","model":[0.269,0.2779,0.453],"book":[0.266,0.2553,0.4787],"why":{"strength":-0.651,"form":0.231,"shots":-0.603,"home":0.502}},{"home":"Fulham","away":"Arsenal","kickoff":"2026-12-30T19:30:00+00:00","model":[0.1487,0.228,0.6232],"book":[0.1463,0.2196,0.634],"why":{"strength":-1.813,"form":0.252,"shots":-0.374,"home":0.502}},{"home":"Man United","away":"Sunderland","kickoff":"2026-12-30T19:30:00+00:00","model":[0.5806,0.241,0.1783],"book":[0.6068,0.22,0.1732],"why":{"strength":0.348,"form":0.126,"shots":0.205,"home":0.502}},{"home":"Newcastle","away":"Nott'm Forest","kickoff":"2026-12-30T19:30:00+00:00","model":[0.482,0.2674,0.2506],"book":[0.4509,0.2706,0.2785],"why":{"strength":0.321,"form":-0.084,"shots":-0.084,"home":0.502}},{"home":"Aston Villa","away":"Liverpool","kickoff":"2026-12-30T20:15:00+00:00","model":[0.4098,0.2726,0.3176],"book":[0.3716,0.2494,0.379],"why":{"strength":-0.156,"form":-0.042,"shots":-0.048,"home":0.502}},{"home":"Ipswich","away":"Chelsea","kickoff":"2026-12-30T20:15:00+00:00","model":[0.2038,0.2561,0.5401],"book":[0.182,0.2207,0.5973],"why":{"strength":-1.183,"form":0.189,"shots":-0.482,"home":0.502}}],"scored":[],"live":null,"test":{"season":"2025/26","matches":380,"scores":[{"name":"base rates","accuracy":0.4263,"log_loss":1.082},{"name":"chosen model","accuracy":0.4868,"log_loss":1.0186},{"name":"bookmaker","accuracy":0.4895,"log_loss":1.0186}]},"outlook":{"as_of":"2026-12-27","matches_played":170,"runs":10000,"clubs":[{"club":"Arsenal","position_now":1,"played":17,"points_now":38,"gd_now":14,"p_title":0.777,"p_top4":0.9996,"p_relegated":0.0,"points_avg":83.8,"points_low":77,"points_high":90,"p_title_before":null},{"club":"Man City","position_now":2,"played":17,"points_now":34,"gd_now":12,"p_title":0.2016,"p_top4":0.9885,"p_relegated":0.0,"points_avg":77.3,"points_low":70,"points_high":84,"p_title_before":null},{"club":"Brighton","position_now":3,"played":17,"points_now":33,"gd_now":25,"p_title":0.0144,"p_top4":0.7682,"p_relegated":0.0,"points_avg":67.9,"points_low":61,"points_high":75,"p_title_before":null},{"club":"Liverpool","position_now":4,"played":17,"points_now":30,"gd_now":7,"p_title":0.0058,"p_top4":0.6666,"p_relegated":0.0,"points_avg":66.7,"points_low":59,"points_high":74,"p_title_before":null},{"club":"Aston Villa","position_now":5,"played":17,"points_now":28,"gd_now":8,"p_title":0.0009,"p_top4":0.2978,"p_relegated":0.0,"points_avg":61.7,"points_low":54,"points_high":69,"p_title_before":null},{"club":"Leeds","position_now":6,"played":17,"points_now":27,"gd_now":8,"p_title":0.0,"p_top4":0.0519,"p_relegated":0.0005,"points_avg":54.9,"points_low":47,"points_high":62,"p_title_before":null},{"club":"Brentford","position_now":7,"played":17,"points_now":26,"gd_now":12,"p_title":0.0001,"p_top4":0.0397,"p_relegated":0.0009,"points_avg":54.3,"points_low":47,"points_high":61,"p_title_before":null},{"club":"Chelsea","position_now":8,"played":17,"points_now":26,"gd_now":3,"p_title":0.0002,"p_top4":0.1108,"p_relegated":0.0001,"points_avg":58.0,"points_low":51,"points_high":65,"p_title_before":null},{"club":"Hull","position_now":9,"played":17,"points_now":25,"gd_now":6,"p_title":0.0,"p_top4":0.0016,"p_relegated":0.0186,"points_avg":47.2,"points_low":40,"points_high":54,"p_title_before":null},{"club":"Newcastle","position_now":10,"played":17,"points_now":25,"gd_now":3,"p_title":0.0,"p_top4":0.0266,"p_relegated":0.001,"points_avg":53.1,"points_low":46,"points_high":60,"p_title_before":null},{"club":"Tottenham","position_now":11,"played":17,"points_now":23,"gd_now":1,"p_title":0.0,"p_top4":0.0032,"p_relegated":0.0143,"points_avg":48.4,"points_low":41,"points_high":56,"p_title_before":null},{"club":"Bournemouth","position_now":12,"played":17,"points_now":23,"gd_now":-1,"p_title":0.0,"p_top4":0.0439,"p_relegated":0.0009,"points_avg":54.6,"points_low":47,"points_high":62,"p_title_before":null},{"club":"Nott'm Forest","position_now":13,"played":17,"points_now":18,"gd_now":-6,"p_title":0.0,"p_top4":0.0006,"p_relegated":0.0521,"points_avg":45.2,"points_low":38,"points_high":52,"p_title_before":null},{"club":"Everton","position_now":14,"played":17,"points_now":18,"gd_now":-7,"p_title":0.0,"p_top4":0.0002,"p_relegated":0.1081,"points_avg":42.8,"points_low":36,"points_high":50,"p_title_before":null},{"club":"Sunderland","position_now":15,"played":17,"points_now":17,"gd_now":-9,"p_title":0.0,"p_top4":0.0,"p_relegated":0.2184,"points_avg":40.3,"points_low":33,"points_high":47,"p_title_before":null},{"club":"Coventry","position_now":16,"played":17,"points_now":16,"gd_now":-19,"p_title":0.0,"p_top4":0.0,"p_relegated":0.5252,"points_avg":36.3,"points_low":30,"points_high":43,"p_title_before":null},{"club":"Man United","position_now":17,"played":17,"points_now":14,"gd_now":-12,"p_title":0.0,"p_top4":0.0008,"p_relegated":0.0721,"points_avg":44.4,"points_low":37,"points_high":52,"p_title_before":null},{"club":"Fulham","position_now":18,"played":17,"points_now":13,"gd_now":-12,"p_title":0.0,"p_top4":0.0,"p_relegated":0.4058,"points_avg":37.4,"points_low":30,"points_high":45,"p_title_before":null},{"club":"Crystal Palace","position_now":19,"played":17,"points_now":13,"gd_now":-16,"p_title":0.0,"p_top4":0.0,"p_relegated":0.6596,"points_avg":34.2,"points_low":27,"points_high":41,"p_title_before":null},{"club":"Ipswich","position_now":20,"played":17,"points_now":13,"gd_now":-17,"p_title":0.0,"p_top4":0.0,"p_relegated":0.9224,"points_avg":29.0,"points_low":23,"points_high":35,"p_title_before":null}]},"backtest":{"seasons":8,"clubs":160,"inside":0.725,"miss":5.0}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const pc=v=>Math.round(v*100)+"%",day=s=>new Date(s+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
 const many=(n,w)=>`${n} ${w}${n===1?"":w.endsWith("h")?"es":"s"}`;
 const label=n=>({"chosen model":"The model",model:"The model",bookmaker:"The bookmaker","base rates":"Always picking home"})[n]||n;
 const top=p=>p.indexOf(Math.max(...p));
 
+// Two club colours each, drawn as a split disc. A club not listed gets grey.
+const K={Arsenal:"d8101f#fff","Aston Villa":"7a1b3d#8fc3ea",Bournemouth:"d3141b#111",Brentford:"d9141c#fff",Brighton:"0a55b4#fff",Burnley:"6d1a3a#8fc3ea",Chelsea:"0a3f94#fff",Coventry:"6db8ea#fff","Crystal Palace":"1b458f#c4122e",Everton:"123a8c#fff",Fulham:"fff#111",Hull:"f29a1f#111",Ipswich:"1f4ea1#fff",Leeds:"fff#f2c500",Leicester:"1550a5#fff",Liverpool:"c10f26#c10f26","Man City":"72b5e6#fff","Man United":"d3171f#111",Newcastle:"111#fff","Nott'm Forest":"cf0f1d#fff",Southampton:"d3171f#fff",Sunderland:"e0171f#fff",Tottenham:"fff#14204a","West Ham":"742036#62b1e6",Wolves:"f5ae17#111"};
+const disc=n=>{const [a,b]=(K[n]||"8a97a5#8a97a5").split("#");return`<i class="disc" style="background:linear-gradient(115deg,#${a} 50%,#${b} 50%)"></i>`};
+
 // --- This round ---
-const bar=p=>`<div class="bar" role="img" aria-label="Home ${pc(p[0])}, draw ${pc(p[1])}, away ${pc(p[2])}">${["h","d","a"].map((c,i)=>`<i class="${c}" style="width:${p[i]*100}%"></i>`).join("")}</div><div class="nums"><span>${pc(p[0])}</span><span>${pc(p[1])}</span><span>${pc(p[2])}</span></div>`;
+const team=n=>`<span class="team">${disc(n)}<span>${esc(n)}</span></span>`;
+const bar=p=>{const f=top(p);return`<div class="trio pct">${["h","d","a"].map((c,i)=>`<span><b class="${i===f?"on "+c:""}">${pc(p[i])}</b><span>${["Home win","Draw","Away win"][i]}</span></span>`).join("")}</div><div class="bar" aria-hidden="true">${["h","d","a"].map((c,i)=>`<i class="${c}" style="width:${p[i]*100}%"></i>`).join("")}</div>`};
+// m.why holds how far each thing moved the chances: above 0 towards the home club, below 0 towards the away club
+const NAMES={strength:"long-term strength",shots:"recent shots on target"};
+const why=m=>{if(!m.why)return"";
+const side=home=>{const w=Object.entries(m.why).filter(([,v])=>(home?v:-v)>=.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+const lead=w.filter(([k])=>NAMES[k]),parts=[];
+if(lead.length)parts.push("lead "+(lead.every(([,v])=>Math.abs(v)<.25)?"slightly ":"")+"on "+lead.map(([k])=>NAMES[k]).join(" and "));
+if(w.some(([k])=>k==="home"))parts[w[0][0]==="home"?"unshift":"push"]("have home advantage");
+return parts.length?`${esc(home?m.home:m.away)} ${parts.join(" and ")}.`:""};
+const first=m.model[0]>=m.model[2];return`<p class="why">${[side(first),side(!first)].filter(Boolean).join(" ")}</p>`};
 const said=(m,p)=>{const i=top(p);return i===1?"a draw":(i?m.away:m.home)+" to win"};
 const book=m=>!m.book?"No odds to compare":top(m.book)===top(m.model)?`Bookmaker agrees, at ${pc(m.book[top(m.book)])}`:`Bookmaker leans to ${esc(said(m,m.book))}, at ${pc(m.book[top(m.book)])}`;
 const now=new Date(),open=D.upcoming.filter(m=>new Date(m.kickoff)>now).length;
 $("roundTitle").textContent=!D.upcoming.length?"The next round isn't predicted yet":open?`${many(open,"match")} to come`:"Waiting for results";
-$("roundIntro").textContent=!D.upcoming.length?"Predictions appear here before the next kickoff.":`Each bar splits 100% between a home win, a draw and an away win. Predictions were saved before kickoff. Times are in your time zone.`;
-let last="";
-$("round").innerHTML=D.upcoming.map(m=>{const k=new Date(m.kickoff),d=k.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),head=d===last?"":`<h3 class="day">${d}</h3>`;last=d;
-return head+`<div class="match"><div><div class="names"><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>${bar(m.model)}</div><div class="side"><b>${k>now?k.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Result not in yet"}</b>${book(m)}</div></div>`}).join("");
+$("roundIntro").textContent=!D.upcoming.length?"Predictions appear here before the next kickoff.":`The chance of a home win, a draw and an away win in each match, saved before kickoff. Times are in your time zone.`;
+const days={};
+for(const m of D.upcoming){const d=new Date(m.kickoff).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});(days[d]??=[]).push(m)}
+const clock=k=>k>now?`<span class="time">${k.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span>`:`<span class="time wait">Awaiting result</span>`;
+$("round").innerHTML=Object.entries(days).map(([d,ms])=>`<h3 class="day">${d}</h3><div class="list">${ms.map(m=>`<article class="match"><div class="trio">${team(m.home)}${clock(new Date(m.kickoff))}${team(m.away)}</div>${bar(m.model)}${why(m)}<p class="note">${book(m)}</p></article>`).join("")}</div>`).join("");
 
 // --- Track record ---
 const cards=s=>["chosen model","model","bookmaker","base rates"].map(n=>s.find(x=>x.name===n)).filter(Boolean).map(x=>`<div><b>${(x.accuracy*100).toFixed(1)}%</b>${label(x.name)}</div>`).join("");
@@ -103,7 +140,8 @@ const hit=D.scored.filter(m=>top(m.model)==="HDA".indexOf(m.result)).length;
 $("trackTitle").textContent=D.scored.length?`${hit} of ${D.scored.length} picked right this season`:"No results to judge yet";
 $("trackIntro").textContent=!D.scored.length?`${many(D.upcoming.length,"prediction")} saved before kickoff. Scores appear here once the results are in.`:D.scored.length<100?`That is too few matches to say how good the model is. It takes at least 100 before the gap to the bookmaker means much.`:"Every prediction here was saved before kickoff.";
 if(D.live)$("live").innerHTML=`<div class="cards">${cards(D.live.scores)}</div><p class="note">Share of results picked right, over ${many(D.live.matches,"match")} with bookmaker odds. Log loss (lower is better): ${D.live.scores.map(x=>`${x.name==="base rates"?"average rates":label(x.name).toLowerCase()} ${x.log_loss.toFixed(3)}`).join(", ")}.</p>`;
-$("scored").innerHTML=D.scored.map(m=>{const r="HDA".indexOf(m.result),ok=top(m.model)===r;return`<div class="match"><div><div class="names"><span>${esc(m.home)} ${m.score[0]}</span><span>${m.score[1]} ${esc(m.away)}</span></div>${bar(m.model)}</div><div class="side"><b>${ok?"✓ Picked right":"✗ Missed"}</b>Gave this result ${pc(m.model[r])}${m.book?`, bookmaker ${pc(m.book[r])}`:""}</div></div>`}).join("");
+$("scored").innerHTML=D.scored.map(m=>{const r="HDA".indexOf(m.result),ok=top(m.model)===r;return`<article class="match"><div class="trio">${team(m.home)}<span class="time">${m.score[0]} - ${m.score[1]}</span>${team(m.away)}</div>${bar(m.model)}<p class="why"><b>${ok?"✓ Picked right":"✗ Missed"}</b></p><p class="note">Gave this result ${pc(m.model[r])}${m.book?`, bookmaker ${pc(m.book[r])}`:""}</p></article>`}).join("");
+if(D.scored.length)$("testTitle").className="gap";
 {const t=n=>D.test.scores.find(x=>x.name===n),m=t("chosen model"),b=t("bookmaker"),r=t("base rates");
 $("testTitle").textContent=`How it did over the whole of ${D.test.season}`;
 $("testIntro").textContent=`We tested the finished model once on all ${D.test.matches} matches of a season it had never seen. This is how often each approach picked the right result. The bookmaker did clearly better than the model in earlier seasons, so one close season doesn't make them equal.`;
@@ -116,13 +154,17 @@ const chance=v=>v===0?"0%":v<.01?"<1%":v>.99&&v<1?">99%":pc(v);
 const cell=(v,c)=>v>=.05?`<span class="hot" style="background:color-mix(in oklab,var(--${c}) ${Math.round(12+v*38)}%,var(--bg))">${chance(v)}</span>`:`<span class="${v<.01?"zero":""}">${chance(v)}</span>`;
 const fav=[...C].sort((a,b)=>b.p_title-a.p_title)[0];
 $("outTitle").textContent=`${fav.club} win the league in ${chance(fav.p_title)} of simulated seasons`;
-$("outIntro").textContent=`We played out the rest of ${D.season} ${O.runs.toLocaleString("en-GB")} times, starting from the table after results up to ${day(O.as_of)}. This is how often each club finished where.`;
+$("outIntro").textContent=`We played out the rest of ${D.season} ${O.runs.toLocaleString("en-GB")} times, starting from the table after results up to ${day(O.as_of)}. This is how often each outcome happened.`;
+const race=[...C].filter(c=>c.p_title>=.01).sort((a,b)=>b.p_title-a.p_title),rest=C.filter(c=>c.p_title<.01).reduce((s,c)=>s+c.p_title,0);
+const moved=c=>{if(c.p_title_before==null)return"";const d=Math.round(c.p_title*100)-Math.round(c.p_title_before*100);return`<small>${d?`${d>0?"▲ up":"▼ down"} ${Math.abs(d)}`:"no change"}</small>`};
+$("race").innerHTML=race.map(c=>`<li>${disc(c.club)}<span>${esc(c.club)}</span><span class="t"><i style="width:${c.p_title*100}%"></i></span><span><b>${chance(c.p_title)}</b>${moved(c)}</span></li>`).join("");
+$("raceNote").textContent=`The other ${C.length-race.length} clubs won it in ${rest<.01?"fewer than 1%":chance(rest)} of seasons between them.${race.some(c=>c.p_title_before!=null)?" Arrows show the change in percentage points since the last simulation.":""}`;
 const lo=Math.floor(Math.min(...C.map(c=>c.points_low))/10)*10,hi=Math.ceil(Math.max(...C.map(c=>c.points_high))/10)*10,x=v=>(v-lo)/(hi-lo)*100;
 const ticks=[];for(let v=lo+10;v<hi;v+=20)ticks.push(v);
-$("table").innerHTML=`<div class="club heads"><span></span><span class="n">Club</span><span>Now</span><span class="r axis" style="background:none">${ticks.map(v=>`<span style="left:${x(v)}%">${v}${v===ticks[0]?" pts":""}</span>`).join("")}</span><span>Title</span><span>Top 4</span><span>Relegated</span></div>`+
-C.map((c,i)=>`<div class="club ${i===3||i===16?"cut":""}" data-i="${i}"><span class="zero">${i+1}</span><span class="n">${esc(c.club)}</span><span>${c.points_now}</span><span class="r"><i style="left:${x(c.points_low)}%;width:${x(c.points_high)-x(c.points_low)}%"></i><s style="left:${x(c.points_avg)}%"></s></span>${cell(c.p_title,"home")}${cell(c.p_top4,"away")}${cell(c.p_relegated,"draw")}</div>`).join("");
-$("outNote").textContent="Clubs are in order of average final points. Now is points today. The dot is average final points, and the bar covers the middle 80% of runs. Dashed lines mark the top four and the bottom three.";
-$("trust").textContent=`We ran the same simulation from midway through ${B.seasons} past seasons. Final points were ${B.miss} away from the average on a typical club, and the bars held the real total for ${pc(B.inside)} of clubs instead of 80%. So the bars should be a little wider than shown.`;
+$("table").innerHTML=`<div class="club heads"><span></span><span class="n">Club</span><span>Now</span><span class="r axis">${ticks.map(v=>`<span style="left:${x(v)}%">${v}${v===ticks[0]?" pts":""}</span>`).join("")}</span><span>Top 4</span><span>Relegated</span></div>`+
+C.map((c,i)=>`<div class="club ${i===3||i===16?"cut":""}" data-i="${i}"><span class="zero">${i+1}</span>${disc(c.club)}<span class="n">${esc(c.club)}</span><span>${c.points_now}</span><span class="r"><i style="left:${x(c.points_low)}%;width:${x(c.points_high)-x(c.points_low)}%"></i><s style="left:${x(c.points_avg)}%"></s></span>${cell(c.p_top4,"away")}${cell(c.p_relegated,"draw")}</div>`).join("");
+$("outNote").textContent="Clubs are in order of average final points. Now is points today. The ring is average final points, and the line runs from a low to a high finish, covering the middle 80% of runs. Heavy lines mark the top four and the bottom three.";
+$("trust").textContent=`We ran the same simulation from midway through ${B.seasons} past seasons. Final points were ${B.miss} away from the average on a typical club, and the ranges held the real total for ${pc(B.inside)} of clubs instead of 80%. So the lines should be a little wider than shown.`;
 const tip=$("tip"),hide=()=>tip.hidden=true;
 $("table").addEventListener("pointermove",e=>{const r=e.target.closest("[data-i]");if(!r)return hide();const c=C[r.dataset.i];tip.textContent=`${c.club}: ${c.points_now} points from ${c.played} matches. Likely to finish on ${c.points_low} to ${c.points_high}, average ${c.points_avg.toFixed(0)}.`;tip.hidden=false;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.min(e.clientY+16,innerHeight-tip.offsetHeight-8)+"px"});
 $("table").addEventListener("pointerleave",hide);

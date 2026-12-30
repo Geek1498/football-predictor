@@ -1,10 +1,14 @@
 """The page must show saved predictions as they are, in the right view."""
 import json
+import math
 
+import numpy as np
 import pandas as pd
+import pytest
 
-from build_page import match_lines, render
+from build_page import GAPS, match_lines, outlook_lines, reasons, render
 from load import CURRENT_SEASON as S
+from train import make_logistic
 
 
 def line(home, away, date, made=None):
@@ -41,3 +45,26 @@ def test_text_in_the_data_cannot_break_out_of_the_script():
     page = render({"club": "</script><b>"})
     assert "</script><b>" not in page
     assert json.dumps("<").strip('"') in page or "\\u003c/script>" in page
+
+
+def test_reasons_add_up_to_the_models_own_chances():
+    rng = np.random.default_rng(0)
+    gaps = pd.DataFrame(rng.normal([10, 0, 1], [120, 0.8, 3], (300, 3)), columns=list(GAPS))
+    model = make_logistic().fit(gaps, rng.choice(list("HDA"), 300))
+    chance = dict(zip(model.classes_, model.predict_proba(gaps.head(1))[0]))
+    why = reasons(gaps.iloc[0], model)
+    assert set(why) == {"home", *GAPS.values()}
+    assert sum(why.values()) == pytest.approx(math.log(chance["H"] / chance["A"]), abs=0.005)
+
+
+def test_title_chance_is_compared_with_the_simulation_before(tmp_path):
+    run = {"club": "Arsenal", "position_now": 1, "played": 17, "points_now": 38, "gd_now": 14,
+           "p_top4": 1.0, "p_relegated": 0.0, "points_avg": 84.0, "points_low": 77, "points_high": 90,
+           "runs": 10000, "data_as_of": "2026-12-27"}
+    path = tmp_path / "outlook.csv"
+    pd.DataFrame([{**run, "matches_played": 170, "p_title": 0.7}]).to_csv(path, index=False)
+    assert outlook_lines(path)["clubs"][0]["p_title_before"] is None
+    pd.DataFrame([{**run, "matches_played": 170, "p_title": 0.7},
+                  {**run, "matches_played": 180, "p_title": 0.8}]).to_csv(path, index=False)
+    club = outlook_lines(path)["clubs"][0]
+    assert (club["p_title"], club["p_title_before"]) == (0.8, 0.7)

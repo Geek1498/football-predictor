@@ -13,13 +13,15 @@ import pandas as pd
 
 from baseline import TEST_SEASON
 from load import CURRENT_SEASON, ROOT
-from predict import KEY, read_saved
+from predict import KEY, frozen_model, read_saved
 from score_predictions import compare, scoreable
 from simulate import OUTLOOK
 from train import load_matches, training_rows
 
 TEMPLATE = Path(__file__).with_name("page_template.html")
 PAGE = ROOT / "docs" / "index.html"
+# The model's inputs, in the order it takes them, and what the page calls them
+GAPS = {"elo_diff": "strength", "form_diff": "form", "sot_diff": "shots"}
 SIDES = [c.lower() for c in "HDA"]
 
 
@@ -27,6 +29,25 @@ def chances(row, prefix: str):
     """[home, draw, away], or None if there were no odds."""
     values = [row[f"{prefix}_{s}"] for s in SIDES]
     return None if any(pd.isna(v) for v in values) else [round(float(v), 4) for v in values]
+
+
+def reasons(row, model) -> dict:
+    """How far each thing moved the chances towards the home club (above 0) or
+    the away club (below 0).
+
+    The model scores each result as bias + weight x rescaled gap, summed. Taking
+    the away score from the home score leaves one number per input, and they add
+    up to log(home chance / away chance). Whatever is left when every gap is 0 is
+    home advantage."""
+    fill, scale, regression = (step for _, step in model.steps)
+    classes = list(regression.classes_)
+    home, away = classes.index("H"), classes.index("A")
+    per_unit = (regression.coef_[home] - regression.coef_[away]) / scale.scale_
+    gaps = pd.Series([row[name] for name in GAPS], dtype=float).fillna(pd.Series(fill.statistics_))
+    push = dict(zip(GAPS.values(), per_unit * gaps.to_numpy()))
+    push["home"] = (regression.intercept_[home] - regression.intercept_[away]
+                    - (per_unit * scale.mean_).sum())
+    return {name: round(float(value), 3) for name, value in push.items()}
 
 
 def match_lines(saved: pd.DataFrame, matches: pd.DataFrame) -> tuple[list, list]:
@@ -71,10 +92,13 @@ def outlook_lines(path: Path = OUTLOOK) -> dict:
     saved = pd.read_csv(path)
     newest = saved[saved["matches_played"] == saved["matches_played"].max()]
     first = newest.iloc[0]
+    older = saved[saved["matches_played"] < first["matches_played"]]
+    before = older[older["matches_played"] == older["matches_played"].max()].set_index("club")["p_title"]
     columns = ["club", "position_now", "played", "points_now", "gd_now", "p_title", "p_top4",
                "p_relegated", "points_avg", "points_low", "points_high"]
     return {"as_of": first["data_as_of"], "matches_played": int(first["matches_played"]),
-            "runs": int(first["runs"]), "clubs": newest[columns].to_dict("records")}
+            "runs": int(first["runs"]), "clubs": [{**c, "p_title_before": before.get(c["club"])}
+                      for c in newest[columns].to_dict("records")]}
 
 
 def backtest_lines() -> dict:
@@ -88,6 +112,10 @@ def backtest_lines() -> dict:
 def page_data() -> dict:
     matches, saved = load_matches(CURRENT_SEASON), read_saved()
     upcoming, scored = match_lines(saved, matches)
+    model = frozen_model(matches)
+    gaps = saved.set_index(["home", "away", "kickoff_uk"])
+    for m in upcoming:
+        m["why"] = reasons(gaps.loc[(m["home"], m["away"], m["kickoff"])], model)
     test = pd.read_csv(ROOT / "reports" / "final_test.csv").set_index("model")
     return {
         "season": f"{CURRENT_SEASON}/{(CURRENT_SEASON + 1) % 100:02d}",
