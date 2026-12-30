@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_MatchPage" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:error id="Error_Download" name="Download failed" errorCode="DOWNLOAD_FAILED" />
+<bpmn:collaboration id="Collaboration_MatchPage">
+<bpmn:participant id="Participant_Reader" name="Reader" processRef="Process_Reader" />
+<bpmn:participant id="Participant_Predictor" name="Football predictor" processRef="Process_Update" />
+<bpmn:participant id="Participant_Data" name="football-data.co.uk" />
+<bpmn:messageFlow id="Message_Results" name="Results, fixtures, odds" sourceRef="Participant_Data" targetRef="Task_Download" />
+<bpmn:messageFlow id="Message_Page" name="Updated page" sourceRef="Task_Publish" targetRef="Participant_Reader" />
+</bpmn:collaboration>
+<bpmn:process id="Process_Reader" isExecutable="false">
+<bpmn:startEvent id="Start_PageOpened" name="Page opened">
+<bpmn:outgoing>Flow_Opened</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:userTask id="Task_ViewThisRound" name="Read this round">
+<bpmn:incoming>Flow_Opened</bpmn:incoming>
+<bpmn:outgoing>Flow_ToWhatNext</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:exclusiveGateway id="Gateway_WhatNext" name="What do they ask next?">
+<bpmn:incoming>Flow_ToWhatNext</bpmn:incoming>
+<bpmn:outgoing>Flow_HowGood</bpmn:outgoing>
+<bpmn:outgoing>Flow_Nothing</bpmn:outgoing>
+<bpmn:outgoing>Flow_HowEnds</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:userTask id="Task_ViewTrackRecord" name="Check track record">
+<bpmn:incoming>Flow_HowGood</bpmn:incoming>
+<bpmn:outgoing>Flow_TrackDone</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:userTask id="Task_ViewSeasonOutlook" name="Explore season outlook">
+<bpmn:incoming>Flow_HowEnds</bpmn:incoming>
+<bpmn:outgoing>Flow_OutlookDone</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:exclusiveGateway id="Gateway_ReaderDone">
+<bpmn:incoming>Flow_Nothing</bpmn:incoming>
+<bpmn:incoming>Flow_TrackDone</bpmn:incoming>
+<bpmn:incoming>Flow_OutlookDone</bpmn:incoming>
+<bpmn:outgoing>Flow_ReaderEnd</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:endEvent id="End_QuestionAnswered" name="Question answered">
+<bpmn:incoming>Flow_ReaderEnd</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_Opened" sourceRef="Start_PageOpened" targetRef="Task_ViewThisRound" />
+<bpmn:sequenceFlow id="Flow_ToWhatNext" sourceRef="Task_ViewThisRound" targetRef="Gateway_WhatNext" />
+<bpmn:sequenceFlow id="Flow_HowGood" name="How good is it?" sourceRef="Gateway_WhatNext" targetRef="Task_ViewTrackRecord" />
+<bpmn:sequenceFlow id="Flow_Nothing" name="Nothing more" sourceRef="Gateway_WhatNext" targetRef="Gateway_ReaderDone" />
+<bpmn:sequenceFlow id="Flow_HowEnds" name="How will it end?" sourceRef="Gateway_WhatNext" targetRef="Task_ViewSeasonOutlook" />
+<bpmn:sequenceFlow id="Flow_TrackDone" sourceRef="Task_ViewTrackRecord" targetRef="Gateway_ReaderDone" />
+<bpmn:sequenceFlow id="Flow_OutlookDone" sourceRef="Task_ViewSeasonOutlook" targetRef="Gateway_ReaderDone" />
+<bpmn:sequenceFlow id="Flow_ReaderEnd" sourceRef="Gateway_ReaderDone" targetRef="End_QuestionAnswered" />
+</bpmn:process>
+<bpmn:process id="Process_Update" isExecutable="false">
+<bpmn:laneSet id="LaneSet_Update">
+<bpmn:lane id="Lane_Simba" name="Simba"><bpmn:flowNodeRef>Start_RoundDue</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_StartUpdate</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_CheckPage</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_LooksRight</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_FixInputs</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_Publish</bpmn:flowNodeRef><bpmn:flowNodeRef>End_PageUpdated</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Scripts" name="Scripts"><bpmn:flowNodeRef>Task_Download</bpmn:flowNodeRef><bpmn:flowNodeRef>Error_DownloadFailed</bpmn:flowNodeRef><bpmn:flowNodeRef>End_OldPageStays</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_NewResults</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_Score</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_ScoringDone</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_MatchesToPredict</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_Predict</bpmn:flowNodeRef><bpmn:flowNodeRef>Gateway_PredictingDone</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_Simulate</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_BuildPage</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="Start_RoundDue" name="Next round due">
+<bpmn:outgoing>Flow_RoundDue</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:userTask id="Task_StartUpdate" name="Start the update">
+<bpmn:incoming>Flow_RoundDue</bpmn:incoming>
+<bpmn:incoming>Flow_Rerun</bpmn:incoming>
+<bpmn:outgoing>Flow_ToDownload</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:serviceTask id="Task_Download" name="Download results and fixtures">
+<bpmn:incoming>Flow_ToDownload</bpmn:incoming>
+<bpmn:outgoing>Flow_Downloaded</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:boundaryEvent id="Error_DownloadFailed" name="Download failed" attachedToRef="Task_Download">
+<bpmn:outgoing>Flow_DownloadFailed</bpmn:outgoing>
+<bpmn:errorEventDefinition id="ErrorDef_Download" errorRef="Error_Download" />
+</bpmn:boundaryEvent>
+<bpmn:endEvent id="End_OldPageStays" name="Old page kept">
+<bpmn:incoming>Flow_DownloadFailed</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:exclusiveGateway id="Gateway_NewResults" name="Results for saved predictions?">
+<bpmn:incoming>Flow_Downloaded</bpmn:incoming>
+<bpmn:outgoing>Flow_NewResults_Yes</bpmn:outgoing>
+<bpmn:outgoing>Flow_NewResults_No</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:serviceTask id="Task_Score" name="Score saved predictions">
+<bpmn:incoming>Flow_NewResults_Yes</bpmn:incoming>
+<bpmn:outgoing>Flow_Scored</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:exclusiveGateway id="Gateway_ScoringDone">
+<bpmn:incoming>Flow_NewResults_No</bpmn:incoming>
+<bpmn:incoming>Flow_Scored</bpmn:incoming>
+<bpmn:outgoing>Flow_ToPredictCheck</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:exclusiveGateway id="Gateway_MatchesToPredict" name="Matches to predict before kickoff?">
+<bpmn:incoming>Flow_ToPredictCheck</bpmn:incoming>
+<bpmn:outgoing>Flow_ToPredict_Yes</bpmn:outgoing>
+<bpmn:outgoing>Flow_ToPredict_No</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:serviceTask id="Task_Predict" name="Predict and save matches">
+<bpmn:incoming>Flow_ToPredict_Yes</bpmn:incoming>
+<bpmn:outgoing>Flow_Predicted</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:exclusiveGateway id="Gateway_PredictingDone">
+<bpmn:incoming>Flow_ToPredict_No</bpmn:incoming>
+<bpmn:incoming>Flow_Predicted</bpmn:incoming>
+<bpmn:outgoing>Flow_ToSimulate</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:serviceTask id="Task_Simulate" name="Simulate rest of season">
+<bpmn:incoming>Flow_ToSimulate</bpmn:incoming>
+<bpmn:outgoing>Flow_Simulated</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:serviceTask id="Task_BuildPage" name="Build the page">
+<bpmn:incoming>Flow_Simulated</bpmn:incoming>
+<bpmn:outgoing>Flow_Built</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:userTask id="Task_CheckPage" name="Check the page">
+<bpmn:incoming>Flow_Built</bpmn:incoming>
+<bpmn:outgoing>Flow_Checked</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:exclusiveGateway id="Gateway_LooksRight" name="Looks right?">
+<bpmn:incoming>Flow_Checked</bpmn:incoming>
+<bpmn:outgoing>Flow_LooksRight_Yes</bpmn:outgoing>
+<bpmn:outgoing>Flow_LooksRight_No</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:userTask id="Task_FixInputs" name="Fix the data or fixture list">
+<bpmn:incoming>Flow_LooksRight_No</bpmn:incoming>
+<bpmn:outgoing>Flow_Rerun</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:userTask id="Task_Publish" name="Commit and publish">
+<bpmn:incoming>Flow_LooksRight_Yes</bpmn:incoming>
+<bpmn:outgoing>Flow_Published</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:endEvent id="End_PageUpdated" name="Page updated">
+<bpmn:incoming>Flow_Published</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_RoundDue" sourceRef="Start_RoundDue" targetRef="Task_StartUpdate" />
+<bpmn:sequenceFlow id="Flow_ToDownload" sourceRef="Task_StartUpdate" targetRef="Task_Download" />
+<bpmn:sequenceFlow id="Flow_DownloadFailed" sourceRef="Error_DownloadFailed" targetRef="End_OldPageStays" />
+<bpmn:sequenceFlow id="Flow_Downloaded" sourceRef="Task_Download" targetRef="Gateway_NewResults" />
+<bpmn:sequenceFlow id="Flow_NewResults_Yes" name="Yes" sourceRef="Gateway_NewResults" targetRef="Task_Score" />
+<bpmn:sequenceFlow id="Flow_NewResults_No" name="No" sourceRef="Gateway_NewResults" targetRef="Gateway_ScoringDone" />
+<bpmn:sequenceFlow id="Flow_Scored" sourceRef="Task_Score" targetRef="Gateway_ScoringDone" />
+<bpmn:sequenceFlow id="Flow_ToPredictCheck" sourceRef="Gateway_ScoringDone" targetRef="Gateway_MatchesToPredict" />
+<bpmn:sequenceFlow id="Flow_ToPredict_Yes" name="Yes" sourceRef="Gateway_MatchesToPredict" targetRef="Task_Predict" />
+<bpmn:sequenceFlow id="Flow_ToPredict_No" name="No" sourceRef="Gateway_MatchesToPredict" targetRef="Gateway_PredictingDone" />
+<bpmn:sequenceFlow id="Flow_Predicted" sourceRef="Task_Predict" targetRef="Gateway_PredictingDone" />
+<bpmn:sequenceFlow id="Flow_ToSimulate" sourceRef="Gateway_PredictingDone" targetRef="Task_Simulate" />
+<bpmn:sequenceFlow id="Flow_Simulated" sourceRef="Task_Simulate" targetRef="Task_BuildPage" />
+<bpmn:sequenceFlow id="Flow_Built" sourceRef="Task_BuildPage" targetRef="Task_CheckPage" />
+<bpmn:sequenceFlow id="Flow_Checked" sourceRef="Task_CheckPage" targetRef="Gateway_LooksRight" />
+<bpmn:sequenceFlow id="Flow_LooksRight_Yes" name="Yes" sourceRef="Gateway_LooksRight" targetRef="Task_Publish" />
+<bpmn:sequenceFlow id="Flow_LooksRight_No" name="No" sourceRef="Gateway_LooksRight" targetRef="Task_FixInputs" />
+<bpmn:sequenceFlow id="Flow_Rerun" sourceRef="Task_FixInputs" targetRef="Task_StartUpdate" />
+<bpmn:sequenceFlow id="Flow_Published" sourceRef="Task_Publish" targetRef="End_PageUpdated" />
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_1"><bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_MatchPage">
+<bpmndi:BPMNShape id="Participant_Reader_di" bpmnElement="Participant_Reader" isHorizontal="true"><dc:Bounds x="130" y="60" width="2365" height="340" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Participant_Predictor_di" bpmnElement="Participant_Predictor" isHorizontal="true"><dc:Bounds x="130" y="460" width="2365" height="500" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Participant_Data_di" bpmnElement="Participant_Data" isHorizontal="true"><dc:Bounds x="130" y="1010" width="2365" height="60" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Simba_di" bpmnElement="Lane_Simba" isHorizontal="true"><dc:Bounds x="160" y="460" width="2335" height="240" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Scripts_di" bpmnElement="Lane_Scripts" isHorizontal="true"><dc:Bounds x="160" y="700" width="2335" height="260" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Start_PageOpened_di" bpmnElement="Start_PageOpened"><dc:Bounds x="232" y="212" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="200" y="254" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_ViewThisRound_di" bpmnElement="Task_ViewThisRound"><dc:Bounds x="365" y="190" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_WhatNext_di" bpmnElement="Gateway_WhatNext" isMarkerVisible="true"><dc:Bounds x="555" y="205" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="470" y="274" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_ViewTrackRecord_di" bpmnElement="Task_ViewTrackRecord"><dc:Bounds x="695" y="90" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_ViewSeasonOutlook_di" bpmnElement="Task_ViewSeasonOutlook"><dc:Bounds x="695" y="290" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_ReaderDone_di" bpmnElement="Gateway_ReaderDone" isMarkerVisible="true"><dc:Bounds x="885" y="205" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="End_QuestionAnswered_di" bpmnElement="End_QuestionAnswered"><dc:Bounds x="1057" y="212" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1025" y="254" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Start_RoundDue_di" bpmnElement="Start_RoundDue"><dc:Bounds x="232" y="612" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="200" y="654" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_StartUpdate_di" bpmnElement="Task_StartUpdate"><dc:Bounds x="365" y="590" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_Download_di" bpmnElement="Task_Download"><dc:Bounds x="530" y="730" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Error_DownloadFailed_di" bpmnElement="Error_DownloadFailed"><dc:Bounds x="612" y="792" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="652" y="824" width="80" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="End_OldPageStays_di" bpmnElement="End_OldPageStays"><dc:Bounds x="727" y="892" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="695" y="934" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_NewResults_di" bpmnElement="Gateway_NewResults" isMarkerVisible="true"><dc:Bounds x="720" y="745" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="695" y="701" width="100" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_Score_di" bpmnElement="Task_Score"><dc:Bounds x="860" y="730" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_ScoringDone_di" bpmnElement="Gateway_ScoringDone" isMarkerVisible="true"><dc:Bounds x="1050" y="745" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_MatchesToPredict_di" bpmnElement="Gateway_MatchesToPredict" isMarkerVisible="true"><dc:Bounds x="1215" y="745" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1190" y="701" width="100" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_Predict_di" bpmnElement="Task_Predict"><dc:Bounds x="1355" y="730" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_PredictingDone_di" bpmnElement="Gateway_PredictingDone" isMarkerVisible="true"><dc:Bounds x="1545" y="745" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_Simulate_di" bpmnElement="Task_Simulate"><dc:Bounds x="1685" y="730" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_BuildPage_di" bpmnElement="Task_BuildPage"><dc:Bounds x="1850" y="730" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_CheckPage_di" bpmnElement="Task_CheckPage"><dc:Bounds x="1850" y="590" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Gateway_LooksRight_di" bpmnElement="Gateway_LooksRight" isMarkerVisible="true"><dc:Bounds x="2040" y="605" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2025" y="660" width="80" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_FixInputs_di" bpmnElement="Task_FixInputs"><dc:Bounds x="1685" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Task_Publish_di" bpmnElement="Task_Publish"><dc:Bounds x="2180" y="590" width="100" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="End_PageUpdated_di" bpmnElement="End_PageUpdated"><dc:Bounds x="2377" y="612" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2345" y="654" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Flow_Opened_di" bpmnElement="Flow_Opened"><di:waypoint x="268" y="230" /><di:waypoint x="365" y="230" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ToWhatNext_di" bpmnElement="Flow_ToWhatNext"><di:waypoint x="465" y="230" /><di:waypoint x="555" y="230" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_HowGood_di" bpmnElement="Flow_HowGood"><di:waypoint x="580" y="205" /><di:waypoint x="580" y="130" /><di:waypoint x="695" y="130" /><bpmndi:BPMNLabel><dc:Bounds x="586" y="160" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Nothing_di" bpmnElement="Flow_Nothing"><di:waypoint x="605" y="230" /><di:waypoint x="885" y="230" /><bpmndi:BPMNLabel><dc:Bounds x="705" y="212" width="80" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_HowEnds_di" bpmnElement="Flow_HowEnds"><di:waypoint x="580" y="255" /><di:waypoint x="580" y="330" /><di:waypoint x="695" y="330" /><bpmndi:BPMNLabel><dc:Bounds x="586" y="285" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_TrackDone_di" bpmnElement="Flow_TrackDone"><di:waypoint x="795" y="130" /><di:waypoint x="910" y="130" /><di:waypoint x="910" y="205" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_OutlookDone_di" bpmnElement="Flow_OutlookDone"><di:waypoint x="795" y="330" /><di:waypoint x="910" y="330" /><di:waypoint x="910" y="255" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ReaderEnd_di" bpmnElement="Flow_ReaderEnd"><di:waypoint x="935" y="230" /><di:waypoint x="1057" y="230" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_RoundDue_di" bpmnElement="Flow_RoundDue"><di:waypoint x="268" y="630" /><di:waypoint x="365" y="630" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ToDownload_di" bpmnElement="Flow_ToDownload"><di:waypoint x="465" y="630" /><di:waypoint x="580" y="630" /><di:waypoint x="580" y="730" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_DownloadFailed_di" bpmnElement="Flow_DownloadFailed"><di:waypoint x="630" y="828" /><di:waypoint x="630" y="910" /><di:waypoint x="727" y="910" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Downloaded_di" bpmnElement="Flow_Downloaded"><di:waypoint x="630" y="770" /><di:waypoint x="720" y="770" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_NewResults_Yes_di" bpmnElement="Flow_NewResults_Yes"><di:waypoint x="770" y="770" /><di:waypoint x="860" y="770" /><bpmndi:BPMNLabel><dc:Bounds x="780" y="752" width="70" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_NewResults_No_di" bpmnElement="Flow_NewResults_No"><di:waypoint x="745" y="795" /><di:waypoint x="745" y="850" /><di:waypoint x="1075" y="850" /><di:waypoint x="1075" y="795" /><bpmndi:BPMNLabel><dc:Bounds x="751" y="815" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Scored_di" bpmnElement="Flow_Scored"><di:waypoint x="960" y="770" /><di:waypoint x="1050" y="770" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ToPredictCheck_di" bpmnElement="Flow_ToPredictCheck"><di:waypoint x="1100" y="770" /><di:waypoint x="1215" y="770" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ToPredict_Yes_di" bpmnElement="Flow_ToPredict_Yes"><di:waypoint x="1265" y="770" /><di:waypoint x="1355" y="770" /><bpmndi:BPMNLabel><dc:Bounds x="1275" y="752" width="70" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ToPredict_No_di" bpmnElement="Flow_ToPredict_No"><di:waypoint x="1240" y="795" /><di:waypoint x="1240" y="850" /><di:waypoint x="1570" y="850" /><di:waypoint x="1570" y="795" /><bpmndi:BPMNLabel><dc:Bounds x="1246" y="815" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Predicted_di" bpmnElement="Flow_Predicted"><di:waypoint x="1455" y="770" /><di:waypoint x="1545" y="770" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_ToSimulate_di" bpmnElement="Flow_ToSimulate"><di:waypoint x="1595" y="770" /><di:waypoint x="1685" y="770" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Simulated_di" bpmnElement="Flow_Simulated"><di:waypoint x="1785" y="770" /><di:waypoint x="1850" y="770" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Built_di" bpmnElement="Flow_Built"><di:waypoint x="1900" y="730" /><di:waypoint x="1900" y="670" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Checked_di" bpmnElement="Flow_Checked"><di:waypoint x="1950" y="630" /><di:waypoint x="2040" y="630" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_LooksRight_Yes_di" bpmnElement="Flow_LooksRight_Yes"><di:waypoint x="2090" y="630" /><di:waypoint x="2180" y="630" /><bpmndi:BPMNLabel><dc:Bounds x="2100" y="612" width="70" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_LooksRight_No_di" bpmnElement="Flow_LooksRight_No"><di:waypoint x="2065" y="605" /><di:waypoint x="2065" y="530" /><di:waypoint x="1785" y="530" /><bpmndi:BPMNLabel><dc:Bounds x="2071" y="560" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Rerun_di" bpmnElement="Flow_Rerun"><di:waypoint x="1685" y="530" /><di:waypoint x="415" y="530" /><di:waypoint x="415" y="590" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_Published_di" bpmnElement="Flow_Published"><di:waypoint x="2280" y="630" /><di:waypoint x="2377" y="630" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Message_Results_di" bpmnElement="Message_Results"><di:waypoint x="580" y="1010" /><di:waypoint x="580" y="810" /><bpmndi:BPMNLabel><dc:Bounds x="440" y="963" width="130" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Message_Page_di" bpmnElement="Message_Page"><di:waypoint x="2230" y="590" /><di:waypoint x="2230" y="400" /><bpmndi:BPMNLabel><dc:Bounds x="2236" y="488" width="90" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

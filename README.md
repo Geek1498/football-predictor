@@ -29,7 +29,8 @@ Before the first kickoff, from the project folder:
 .\.venv\Scripts\python src\score_predictions.py   # how earlier predictions did
 .\.venv\Scripts\python src\predict.py             # predict and save the next matches
 .\.venv\Scripts\python src\simulate.py            # season outlook: title, top four, relegation
-git add predictions
+.\.venv\Scripts\python src\build_page.py          # rebuild docs/index.html, then open it to check
+git add predictions docs
 git commit -m "Predictions for the next round"
 ```
 
@@ -58,6 +59,9 @@ The model stays frozen all season. Don't tune it on these scores.
 - `src/score_predictions.py`: scores those saved predictions once results are in
 - `src/simulate.py`: plays out the rest of the season 10,000 times
 - `src/backtest_simulator.py`: checks the simulator on eight past seasons
+- `src/build_page.py`: puts the saved numbers into `src/page_template.html`
+- `docs/index.html`: the page, with This round, Track record and Season outlook views
+- `docs/page-process.bpmn`: how the page is updated and read (open it at demo.bpmn.io)
 - `predictions/`: every saved prediction and season outlook, only ever added to
 - `reports/`: experiment log, calibration chart and final scores
 - `tests/`: run with `.\.venv\Scripts\python -m pytest`
