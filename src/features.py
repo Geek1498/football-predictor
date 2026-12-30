@@ -13,7 +13,7 @@ ACTUAL = {"H": 1, "D": 0.5, "A": 0}  # result from the home team's side
 
 
 def add_elo(df: pd.DataFrame, k: float = K, home_advantage: float = HOME_ADVANTAGE,
-            summer_reset: float = 0) -> pd.DataFrame:
+            summer_reset: float = 0, goal_margin: float = 0) -> pd.DataFrame:
     """Return a copy of df with home_elo, away_elo and elo_diff columns.
 
     df is sorted by date. Keep a dict of current ratings and, for each match:
@@ -31,6 +31,11 @@ def add_elo(df: pd.DataFrame, k: float = K, home_advantage: float = HOME_ADVANTA
     summer_reset pulls every rating towards START between seasons, because
     squads change over the summer: 0 keeps ratings as they are, 0.25 closes a
     quarter of the gap to 1500 and 1 starts everyone afresh.
+
+    goal_margin makes big wins move ratings further: `change` is multiplied by
+    margin ** goal_margin. At 0 every win counts the same. At 0.5 a 4-0 win
+    counts double (the square root of 4) and at 1 it counts four times. Draws
+    and one-goal wins are never affected.
     Check your work with:  python -m pytest
     """
     ratings = {}  # team -> current rating
@@ -38,7 +43,14 @@ def add_elo(df: pd.DataFrame, k: float = K, home_advantage: float = HOME_ADVANTA
     away_elos = []
     season = None
 
-    for match in df.itertuples():
+    if goal_margin:
+        # A draw has a margin of 0, but it should still count as one normal result
+        margin = (df["home_goals"] - df["away_goals"]).abs().clip(lower=1)
+        weights = margin ** goal_margin
+    else:
+        weights = [1] * len(df)  # switched off, so the goals are not even read
+
+    for match, weight in zip(df.itertuples(), weights):
         if summer_reset and match.season != season:
             season = match.season
             ratings = {team: rating + summer_reset * (START - rating)
@@ -57,7 +69,7 @@ def add_elo(df: pd.DataFrame, k: float = K, home_advantage: float = HOME_ADVANTA
 
         # Move both ratings by the size of the surprise. Whatever one team
         # gains the other loses, so the average rating stays the same.
-        change = k * (ACTUAL[match.result] - expected)
+        change = k * weight * (ACTUAL[match.result] - expected)
         ratings[match.home] = home_elo + change
         ratings[match.away] = away_elo - change
 
@@ -125,7 +137,8 @@ def add_rest(df: pd.DataFrame, cap: int = 14) -> pd.DataFrame:
 
 def add_features(df: pd.DataFrame, config: dict) -> pd.DataFrame:
     """Add everything a model config asks for (see config.py)."""
-    df = add_elo(df, config["k"], config["home_advantage"], config["summer_reset"])
+    df = add_elo(df, config["k"], config["home_advantage"], config["summer_reset"],
+                 config["goal_margin"])
     if config["form_window"]:
         df = add_form(df, config["form_window"])
     if config["shots_window"]:

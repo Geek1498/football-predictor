@@ -55,6 +55,7 @@ The model stays frozen all season. Don't tune it on these scores.
 - `src/config.py`: the starting settings and the frozen, chosen ones
 - `src/experiments.py`: tries each change and logs it, kept or not
 - `src/boosting.py`: the XGBoost comparison
+- `src/try_goal_margin.py`: tests whether bigger wins should move Elo further
 - `src/calibrate.py`: checks predicted chances against what happened
 - `src/final_test.py`: the one-time 2025/26 score
 - `src/predict.py`: predicts upcoming matches with the frozen model, before kickoff
@@ -115,6 +116,25 @@ How to read this:
 - The model never makes a draw its top pick: draws almost never get above 30%.
 
 ![Calibration](reports/calibration.png)
+
+### Tested since: goal margin in Elo (passed, not live)
+
+In the live model a 4-0 win moves Elo exactly as much as a 1-0. `goal_margin` changes that:
+the move is multiplied by `margin ** goal_margin`, so at 0.5 a 4-0 counts double.
+
+| Rolling, 2016/17-2023/24 | Log loss | Seasons improved |
+|---|---|---|
+| Live model (K 15, goal margin off) | 0.9579 | |
+| K 20 alone | 0.9577 | 4 of 8 |
+| **Goal margin 0.5 with K 20** | **0.9568** | **6 of 8** |
+
+- It passed the rule set before the test: a lower average, and at least 5 of 8 seasons better.
+- The gain is small (0.0011) and could still be luck: resampling the 3,040 matches gives a
+  range from 0.0030 better to 0.0008 worse. It was also the best of 12 settings tried, which
+  flatters it a little.
+- Checked once afterwards on 2024/25: 0.9914, against 0.9929 for the live model.
+- It is off in `CHOSEN_CONFIG`, so live predictions are unchanged. Only new matches,
+  predicted before kickoff, can show whether the gain is real.
 
 ## Season outlook
 

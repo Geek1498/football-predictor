@@ -5,6 +5,7 @@ START_CONFIG = {
     "k": 20,               # how far one result moves a rating
     "home_advantage": 60,  # rating points, used when updating ratings
     "summer_reset": 0,     # share of the gap to 1500 closed each summer
+    "goal_margin": 0,      # how much more a big win moves a rating than a 1-0
     "form_window": 0,      # matches in the recent form average
     "shots_window": 0,     # matches in the shots-on-target average
     "rest": False,         # use days since the last league match
@@ -17,6 +18,7 @@ CHOSEN_CONFIG = {
     "k": 15,
     "home_advantage": 20,
     "summer_reset": 0.1,
+    "goal_margin": 0,  # added later, switched off: ratings are the same as before
     "form_window": 10,
     "shots_window": 10,
     "rest": False,
