@@ -22,8 +22,8 @@ Then, in this order:
 
 ## Each round
 
-GitHub Actions does this by itself at 06:17 and 16:17 UK time (`.github/workflows/update.yml`):
-it runs `src/update.py`, commits any new predictions and page, and Cloudflare publishes the
+GitHub Actions does this by itself every 3 hours (`.github/workflows/update.yml`), though
+GitHub sometimes starts a run hours late. It runs `src/update.py`, commits any new predictions and page, and Cloudflare publishes the
 page. GitHub emails you if a run fails. Run `git pull` before working on the PC, because
 the newest predictions are made on GitHub.
 
