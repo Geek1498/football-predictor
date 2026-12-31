@@ -4,5 +4,8 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "football-predictor", // must match the Worker's name in the dashboard
   "compatibility_date": "2026-12-30",
-  "assets": { "directory": "./docs" }
+  "assets": { "directory": "./docs" },
+  "workers_dev": true, // the free workers.dev address
+  "preview_urls": true, // each pull request gets its own test address
+  "previews": {} // needed for those pull request builds, even when empty
 }
