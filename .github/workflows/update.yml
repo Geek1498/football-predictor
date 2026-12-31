@@ -1,14 +1,15 @@
-# Runs src/update.py twice a day and commits what changed. Cloudflare sees the
+# Runs src/update.py every 3 hours and commits what changed. Cloudflare sees the
 # commit and publishes the page. On a pull request it only rehearses: same steps,
 # nothing saved.
 name: Update predictions
 
 on:
   schedule:
-    # 06:17 and 16:17 UK time: before Saturday lunchtime and before evening kickoffs.
-    # Odd minutes, because GitHub is busiest on the hour and can delay or drop runs.
-    - cron: "17 6,16 * * *"
-      timezone: "Europe/London"
+    # Every 3 hours, at 17 minutes past (GitHub is busiest on the hour). GitHub can
+    # start a scheduled run hours late: the first one here was 6 hours late. Several
+    # tries a day mean one late run can't make us miss a kickoff. A run that finds
+    # nothing new commits nothing.
+    - cron: "17 */3 * * *"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
   pull_request:
 
